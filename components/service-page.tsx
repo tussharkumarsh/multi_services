@@ -25,7 +25,7 @@ export function ServicePage({ slug, children }: { slug: string; children: ReactN
       </header>
       <div className="body">
         <div className="tool"><Suspense fallback={<p className="loading">Khul raha hai</p>}>{children}</Suspense></div>
-        <p className="source">Jaankari ka source: <a href={s.source.url} rel="noopener" target="_blank">{s.source.name}</a></p>
+        {s.source && <p className="source">Jaankari ka source: <a href={s.source.url} rel="noopener" target="_blank">{s.source.name}</a></p>}
         <nav aria-label={group.title}>
           <h2>{group.title}</h2>
           <ul className="tiles">

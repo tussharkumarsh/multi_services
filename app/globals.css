@@ -202,6 +202,34 @@ tr.here > * { background: #fff3cc; }
 .answers .rest { color: var(--soft); border-color: var(--line); }
 .verdict { min-height: 1.6rem; margin: 1rem 0; font-weight: 600; }
 .row { display: flex; flex-wrap: wrap; gap: .8rem; }
+.drop { position: relative; display: grid; gap: .2rem; justify-items: center; text-align: center; padding: 1.6rem 1rem; border: 2px dashed #7d86ab; border-radius: 16px; background: var(--ground); cursor: pointer; overflow-wrap: anywhere; }
+.drop:hover, .drop:focus-within { border-color: var(--brand); background: #e9edfb; }
+.drop input { position: absolute; inset: 0; height: 100%; opacity: 0; cursor: pointer; }
+.drop:has(:focus-visible) { outline: 3px solid var(--brand); outline-offset: 3px; }
+.drop b { font-size: 1.2rem; color: var(--brand); }
+.drop span { color: var(--soft); }
+.shot { max-width: 100%; max-height: 22rem; height: auto; border: 1px solid var(--line); }
+.after { margin-top: 1.4rem; }
+.after p { margin: 0; }
+.slide { display: block; font-weight: 600; max-width: 26rem; }
+.slide input { padding: 0; border: 0; accent-color: var(--brand); }
+.files { margin: 1.2rem 0; }
+.files li { display: flex; align-items: center; gap: .3rem; padding: .35rem 0; border-top: 1px solid var(--line); }
+.files li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.files small { color: var(--soft); }
+.files button { width: 2.75rem; height: 2.75rem; flex: none; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; cursor: pointer; }
+.files button:hover:enabled { background: var(--ground); }
+.files button:disabled { opacity: .3; cursor: default; }
+.files svg { width: 1.4rem; fill: none; stroke: var(--brand); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.btn:disabled { opacity: .55; cursor: default; }
+.split { margin: .4rem 0 1rem; }
+.split div { height: 1.1rem; border-radius: 6px; background: var(--marigold); overflow: hidden; }
+.split i { display: block; height: 100%; background: var(--brand); transform-origin: left; }
+.split p { display: flex; justify-content: space-between; margin-top: .3rem; font-size: .95rem; }
+.fields label > .hint { display: block; margin: .2rem 0 0; font-weight: 400; min-height: 1.4rem; }
+.open { color: var(--go); font-weight: 600; font-size: .95rem; }
+.acts { display: flex; flex-wrap: wrap; gap: 0 1.3rem; }
+.acts a { padding: .55rem 0; font-weight: 600; }
 .source { margin-top: 1rem; color: var(--soft); }
 
 footer { max-width: 80rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 2.5rem) 3rem; color: var(--soft); font-size: .95rem; }
@@ -288,6 +316,12 @@ footer p + p { margin-top: .6rem; }
     & .bars i { animation: grow .7s cubic-bezier(.2, .8, .2, 1) backwards; }
     & .quiz { animation: rise .4s cubic-bezier(.2, .8, .2, 1) backwards; }
     & .answers .right { animation: pop .4s cubic-bezier(.2, 1.5, .4, 1); }
+    & .a-shrink { animation: shrink 3.4s cubic-bezier(.4, 0, .2, 1) infinite; }
+    & .a-join { animation: join 3.2s ease-in-out infinite; --by: 9px; }
+    & .a-join.back { --by: -9px; }
+    & .a-steam { animation: steam 2s ease-in-out infinite; }
+    & .a-lid { transform-origin: 90% 100%; animation: lid 3.6s ease-in-out infinite; }
+    & .split i { animation: grow .7s cubic-bezier(.2, .8, .2, 1) backwards; }
     & .late { animation-delay: -1.5s; }
     & [data-rest] * { animation-play-state: paused; }
   }
@@ -335,4 +369,8 @@ footer p + p { margin-top: .6rem; }
 @keyframes ball { 0%, 50% { transform: none; } 58% { transform: translate(-14px, 4px); } 80% { opacity: 1; transform: translate(90px, -110px); } 81%, 92% { opacity: 0; transform: none; } 100% { opacity: 1; } }
 @keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
 @keyframes grow { from { transform: scaleX(0); } }
+@keyframes shrink { 0%, 15%, 100% { transform: none; } 50%, 70% { transform: scale(.62); } }
+@keyframes join { 0%, 20%, 100% { transform: none; } 50%, 70% { transform: translateX(var(--by)); } }
+@keyframes steam { from { opacity: 0; transform: translateY(8px); } 50% { opacity: 1; } to { opacity: 0; transform: translateY(-8px); } }
+@keyframes lid { 0%, 30%, 85%, 100% { transform: none; } 50%, 65% { transform: rotate(9deg) translateY(-6px); } }
 @keyframes scan { from { transform: translateY(-50px); } to { transform: translateY(54px); } }

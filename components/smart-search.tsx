@@ -6,7 +6,7 @@ import { detect, matchHref } from "@/lib/detect";
 
 const examples = ["cricket score", "pyaaz ka bhav", "Jaipur mausam", "110001"];
 
-const hints = ["12919 train kahan hai", "Jaipur mausam", "110001 pin code", "live cricket score", "aloo ka bhav", "100 dollar", "sone ka bhaav"];
+const hints = ["12919 train kahan hai", "Jaipur mausam", "110001 pin code", "live cricket score", "5 bigha", "aloo ka bhav", "indore restaurant", "100 dollar", "sone ka bhaav"];
 const still = "PIN, train number, IFSC, sheher ya sawaal";
 
 /** Types sample searches into the empty box, one letter at a time. */

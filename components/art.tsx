@@ -206,6 +206,53 @@ const art: Record<string, ReactNode> = {
       </g>
     </>
   ),
+  calculator: (
+    <>
+      <rect x="62" y="6" width="98" height="146" rx="14" fill={c} />
+      <rect x="74" y="20" width="74" height="30" rx="5" fill={w} />
+      <path className="a-tune" d="M112 28v14" stroke={b} strokeWidth="5" strokeLinecap="round" />
+      <path d="M76 62h18v18H76zM102 62h18v18h-18zM76 88h18v18H76zM102 88h18v18h-18zM76 114h18v24H76zM102 114h18v24h-18z" fill={a} />
+      <path className="a-blink" d="M128 62h18v44h-18z" fill={b} />
+      <path d="M128 114h18v24h-18z" fill={w} />
+      <g className="a-flip"><circle cx="182" cy="112" r="34" fill={b} /><path d="M170 98h24M170 107h24M174 98c16 0 16 19 0 19h-4l19 15" fill="none" stroke={c} strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" /></g>
+    </>
+  ),
+  "photo-resize": (
+    <>
+      <path d="M40 34V14h20M200 34V14h-20M40 126v20h20M200 126v20h-20" fill="none" stroke={c} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      <g className="a-shrink">
+        <rect x="62" y="24" width="116" height="112" rx="10" fill={w} />
+        <rect x="72" y="34" width="96" height="78" rx="4" fill={a} />
+        <circle cx="120" cy="64" r="17" fill={c} />
+        <path d="M88 112c0-20 14-28 32-28s32 8 32 28z" fill={c} />
+        <path d="M96 124h48" stroke={b} strokeWidth="7" strokeLinecap="round" />
+      </g>
+    </>
+  ),
+  "pdf-tools": (
+    <>
+      <g className="a-join"><path d="M34 22h56l22 22v92H34z" fill={w} /><path d="M90 22l22 22H90z" fill={a} /><path d="M48 62h46M48 78h50M48 94h36" stroke={a} strokeWidth="6" strokeLinecap="round" /></g>
+      <g className="a-join back"><path d="M128 34h56l22 22v92h-78z" fill={c} /><path d="M184 34l22 22h-22z" fill={b} /><path d="M142 76h48M142 92h50M142 108h34" stroke={w} strokeWidth="6" strokeLinecap="round" /></g>
+      <g className="a-blink"><circle cx="120" cy="84" r="19" fill={b} /><path d="M120 75v18M111 84h18" stroke={w} strokeWidth="5" strokeLinecap="round" /></g>
+    </>
+  ),
+  "land-area": (
+    <>
+      <path d="M18 98l66-28 64 22 74-30v66l-74 30-64-24-66 24z" fill="#8fce86" />
+      <path d="M84 70l64 22v66l-64-24z" fill="#5fae5c" />
+      <path d="M32 104l38-16M32 120l38-15M32 135l38-15M162 100l46-18M162 118l46-19M162 135l46-18" stroke={w} strokeWidth="4" strokeLinecap="round" opacity=".75" />
+      <path className="a-dash" d="M84 70l64 22v66l-64-24z" fill="none" stroke={c} strokeWidth="5" strokeDasharray="8 6" />
+      <g className="a-hop"><path d="M116 98V34" stroke={c} strokeWidth="6" strokeLinecap="round" /><path d="M118 32l38 13-38 14z" fill={b} /></g>
+    </>
+  ),
+  restaurants: (
+    <>
+      <path className="a-steam" d="M92 34c-10-10 10-16 0-28M120 34c-10-10 10-16 0-28M148 34c-10-10 10-16 0-28" fill="none" stroke={b} strokeWidth="6" strokeLinecap="round" />
+      <g className="a-lid"><path d="M52 108c0-40 30-62 68-62s68 22 68 62z" fill={w} /><circle cx="120" cy="42" r="9" fill={c} /><path d="M72 96c4-20 16-30 32-34" fill="none" stroke={a} strokeWidth="6" strokeLinecap="round" /></g>
+      <path d="M34 112h172c-4 22-20 32-40 32H74c-20 0-36-10-40-32z" fill={c} />
+      <path d="M30 106h180v10H30z" fill={b} />
+    </>
+  ),
 };
 
 export const Art = ({ slug }: { slug: string }) => (

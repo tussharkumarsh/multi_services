@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
-import { getJson, UserError } from "@/lib/api";
+import { findPlace, getJson, UserError } from "@/lib/api";
 import { useLookup, useParam } from "@/lib/use-lookup";
+import { LocateButton } from "../locate";
 import { Choices, SearchForm, Status } from "../ui";
 
 type Station = {
@@ -15,16 +16,10 @@ const plugs: Record<string, string> = {
 
 async function load(q: string, signal: AbortSignal) {
   const [vehicle, where] = q.split("|");
-  let at = where.match(/^@([\d.]+),([\d.]+)$/)?.slice(1);
-  if (!at) {
-    const [p] = await getJson<{ lat: string; lon: string }[]>(
-      `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(where)}&format=jsonv2&countrycodes=in&limit=1`, signal);
-    if (!p) throw new UserError(`"${where}" naam ki jagah Bharat mein nahi mili. Spelling check kijiye ya paas ka sheher likhiye.`);
-    at = [p.lat, p.lon];
-  }
+  const at = await findPlace(where, signal);
   const near = (km: number) =>
     getJson<{ data: Station[]; meta: { total_found?: number; total?: number } }>(
-      `https://ev-charging-stations-api.vercel.app/v1/stations/near?lat=${(+at[0]).toFixed(4)}&lng=${(+at[1]).toFixed(4)}&radius=${km}&vehicle=${vehicle}&limit=40`, signal);
+      `https://ev-charging-stations-api.vercel.app/v1/stations/near?lat=${at.lat.toFixed(4)}&lng=${at.lon.toFixed(4)}&radius=${km}&vehicle=${vehicle}&limit=40`, signal);
   let km = 10;
   let r = await near(km);
   if (!r.data.length) r = await near((km = 50));
@@ -41,22 +36,13 @@ export function EvTool() {
   const [vehicle, setVehicle] = useParam("gaadi", "car");
   // The visitor's own position is kept out of the address bar.
   const [here, setHere] = useState("");
-  const [note, setNote] = useState("");
   const kind: Vehicle = vehicle === "two_three_wheeler" ? vehicle : "car";
   const { data, error, loading, retry } = useLookup(load, `${kind}|${here || q}`);
-  const locate = () => {
-    setNote("Aapki jagah pata kar rahe hain");
-    navigator.geolocation.getCurrentPosition(
-      (p) => { setNote(""); setHere(`@${p.coords.latitude},${p.coords.longitude}`); },
-      () => setNote("Location nahi mili. Browser mein location allow kijiye, ya sheher ka naam likhiye."),
-      { timeout: 15000, maximumAge: 300000 },
-    );
-  };
   return (
     <>
       <Choices<Vehicle> label="Kaunsi gaadi" value={kind} onChange={setVehicle} options={[["car", "Car"], ["two_three_wheeler", "Scooter, e-rickshaw"]]} />
       <SearchForm label="Sheher, ilaaka ya PIN code" placeholder="Indore" value={q} button="Station dhoondhiye" onSearch={(v) => { setHere(""); setQ(v); }} />
-      <p className="locate"><button className="btn quiet" type="button" onClick={locate}>Mere paas dhoondhiye</button> <span role="status">{note}</span></p>
+      <LocateButton onFound={setHere} />
       <Status loading={loading} error={error} retry={retry} what="Charging station dhoondh rahe hain" />
       {data && (
         <section className="result">

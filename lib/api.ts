@@ -41,3 +41,13 @@ export const dateText = (iso: string, opts: Intl.DateTimeFormatOptions = { day: 
 
 export const timeText = (iso: string) =>
   new Date(iso).toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit" });
+
+/** Finds a place in India. "@lat,lon" is the visitor's own position and is used as it is. */
+export async function findPlace(where: string, signal: AbortSignal) {
+  const own = where.match(/^@(-?[\d.]+),(-?[\d.]+)$/);
+  if (own) return { lat: +own[1], lon: +own[2] };
+  const [p] = await getJson<{ lat: string; lon: string }[]>(
+    `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(where)}&format=jsonv2&countrycodes=in&limit=1`, signal);
+  if (!p) throw new UserError(`"${where}" naam ki jagah Bharat mein nahi mili. Spelling check kijiye ya paas ka sheher likhiye.`);
+  return { lat: +p.lat, lon: +p.lon };
+}

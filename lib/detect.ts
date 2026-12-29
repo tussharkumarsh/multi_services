@@ -40,6 +40,19 @@ export function detect(input: string): Match[] {
   if (has(/\b(football|tennis)\b/)) return [go("live-score", "", "Live score dekhiye")];
   const crop = crops.find((c) => c.words.some((w) => lower.split(" ").includes(w)));
   if (has(/\bmsp\b|samarthan mul|समर्थन/)) return [go("msp", (crop && mspSlug[crop.name]) ?? "", "Faslon ka MSP dekhiye")];
+  if (has(/\bpdf\b/)) return [go("pdf-tools", "", "PDF jodiye ya alag kijiye")];
+  if (has(/\b(photo|resize|signature|passport size)\b|\d\s*kb\b|फोटो/)) return [go("photo-resize", "", "Photo ka size badliye")];
+  if (has(/\b(emi|loan)\b|लोन/)) return [go("calculator", "emi", "Loan ki EMI nikaaliye")];
+  if (has(/\bsip\b/)) return [go("calculator", "sip", "SIP ka hisaab dekhiye")];
+  if (has(/\bgst\b/)) return [go("calculator", "gst", "GST ka hisaab dekhiye")];
+  const land = lower.match(/^(\d+(?:\.\d+)?)?\s*(bigha|acre|hectare|gaj|kanal|marla|guntha|cent|sqft)\b/);
+  if (land) return [go("land-area", `${land[1] ?? 1} ${land[2]}`, `${land[1] ?? 1} ${land[2]} ko doosre naap mein dekhiye`)];
+  if (has(/\bza?mee?n\b|ज़मीन|जमीन|बीघा/)) return [go("land-area", "", "Zameen ka naap dekhiye")];
+  const eat = /\b(restaurants?|dhab[ae]|cafes?|hotels?|khaa?na)\b/gi;
+  if (eat.test(lower)) {
+    const place = strip(eat);
+    return [go("restaurants", place, place ? `${place} ke restaurant dekhiye` : "Restaurant dekhiye")];
+  }
   if (has(/\bquiz\b|क्विज/)) return [go("quiz", "", "Quiz kheliye")];
   const ev = /\b(ev|charging|chargers?|stations?)\b/gi;
   if (has(/\bev\b|\bcharg(ing|er)/)) {

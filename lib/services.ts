@@ -8,7 +8,8 @@ export type Service = {
   what: string;
   /** Page description, also used for search engines. */
   about: string;
-  source: { name: string; url: string };
+  /** Left out for tools that work entirely in the browser. */
+  source?: { name: string; url: string };
 };
 
 export const services: Service[] = [
@@ -174,6 +175,47 @@ export const services: Service[] = [
     about: "General knowledge, science, khel, itihaas aur filmon par 10 sawaal ki quiz. Sawaal English mein hain.",
     source: { name: "Open Trivia Database, CC BY-SA 4.0", url: "https://opentdb.com/" },
   },
+  {
+    slug: "calculator",
+    tone: "sky",
+    hi: "हिसाब",
+    name: "EMI, SIP, GST",
+    what: "Loan ki kisht, bachat aur tax ka hisaab",
+    about: "Loan ki EMI aur kul byaj, SIP se banne wali rakam, aur kisi bhi daam par GST turant nikaaliye.",
+  },
+  {
+    slug: "photo-resize",
+    tone: "rani",
+    hi: "फोटो",
+    name: "Photo resize",
+    what: "Sarkari form ke liye photo aur sign, sahi KB mein",
+    about: "Photo ya signature ko form ke naap aur KB mein badliye. Photo aapke phone ya computer se bahar nahi jaati.",
+  },
+  {
+    slug: "pdf-tools",
+    tone: "marigold",
+    hi: "पीडीएफ",
+    name: "PDF tools",
+    what: "PDF jodiye ya pages alag kijiye",
+    about: "Kai PDF aur photo jod kar ek PDF banaiye, ya PDF se zaroori pages alag kijiye. File aapke phone ya computer se bahar nahi jaati.",
+  },
+  {
+    slug: "land-area",
+    tone: "sky",
+    hi: "ज़मीन का नाप",
+    name: "Zameen ka naap",
+    what: "Bigha, acre, gaj, kanal, hectare",
+    about: "Bigha, acre, hectare, gaj, kanal, marla aur guntha ko ek doosre mein badliye. Bigha aapke rajya ke hisaab se.",
+  },
+  {
+    slug: "restaurants",
+    tone: "marigold",
+    hi: "खाना",
+    name: "Restaurants",
+    what: "Aas-paas ke restaurant, dhabe aur cafe",
+    about: "Kisi bhi sheher ya ilaake ke restaurant, dhabe aur cafe dhoondhiye: pata, phone, timing aur menu ka link.",
+    source: { name: "IndiaRestros, © OpenStreetMap contributors", url: "https://indiarestros.com/sources" },
+  },
 ];
 
 export const getService = (slug: string) => {
@@ -186,8 +228,9 @@ export const getService = (slug: string) => {
 export const groups = [
   { title: "Safar aur jagah", slugs: ["train-status", "ev-charging", "pin-code"] },
   { title: "Khel aur manoranjan", slugs: ["live-score", "quiz", "radio"] },
-  { title: "Kheti aur mausam", slugs: ["mandi-bhav", "msp", "weather"] },
-  { title: "Paisa aur bank", slugs: ["gold-silver-rate", "currency", "ifsc-code"] },
+  { title: "Photo aur PDF", slugs: ["photo-resize", "pdf-tools", "qr-code"] },
+  { title: "Kheti aur zameen", slugs: ["mandi-bhav", "msp", "land-area"] },
+  { title: "Paisa aur bank", slugs: ["gold-silver-rate", "calculator", "currency", "ifsc-code"] },
   { title: "Bhasha aur jaankari", slugs: ["translate", "wikipedia", "dictionary"] },
-  { title: "Har din", slugs: ["holidays", "earthquakes", "qr-code"] },
+  { title: "Har din", slugs: ["weather", "restaurants", "holidays", "earthquakes"] },
 ];
