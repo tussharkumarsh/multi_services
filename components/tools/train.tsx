@@ -12,7 +12,7 @@ type Stop = {
 };
 type Info = { name: string; number: string; source: { name: string }; destination: { name: string }; runDays?: string[] };
 type Train = {
-  train: Info; route: Stop[]; delayMinutes?: number; lastUpdatedAt?: string;
+  train: Info; status?: string; route: Stop[]; delayMinutes?: number; lastUpdatedAt?: string;
   currentLocation?: { stationName: string; status: string; delayMinutes?: number };
 };
 const days: Record<string, string> = { mon: "Som", tue: "Mangal", wed: "Budh", thu: "Guru", fri: "Shukra", sat: "Shani", sun: "Ravi" };
@@ -43,6 +43,7 @@ export function TrainTool() {
   const [view, setView] = useParam("view", "live");
   const { data, error, loading, retry } = useLookup(load, q ? `${view === "schedule" ? "schedule" : "live"}:${q}` : "");
   const live = view !== "schedule";
+  const waiting = data?.status === "not-started";
   const delay = data?.currentLocation?.delayMinutes ?? data?.delayMinutes;
   return (
     <>
@@ -53,7 +54,8 @@ export function TrainTool() {
         <section className="result">
           <p className="headline">{data.train.number} {data.train.name}</p>
           <p>{data.train.source.name} se {data.train.destination.name}</p>
-          {live && data.currentLocation && <p className="big">{data.currentLocation.stationName} <small className={(delay ?? 0) > 0 ? "late" : "ontime"}>{late(delay)}</small></p>}
+          {live && waiting && <p className="headline">Train abhi chali nahi hai. Chalne ka samay: {clock(data.route[0]?.actualDeparture ?? data.route[0]?.scheduledDeparture)}, {data.route[0]?.stationName}</p>}
+          {live && !waiting && data.currentLocation && <p className="big">{data.currentLocation.stationName} <small className={(delay ?? 0) > 0 ? "late" : "ontime"}>{late(delay)}</small></p>}
           <Facts rows={[
             ["Chalne ke din", data.train.runDays?.length === 7 ? "Roz" : data.train.runDays?.map((d) => days[d] ?? d).join(", ")],
             ["Update", live && data.lastUpdatedAt ? timeText(data.lastUpdatedAt) : null],
@@ -74,7 +76,7 @@ export function TrainTool() {
               </tbody>
             </table>
           </div>
-          <p className="hint">Ye private service ka data hai, Indian Railways ka nahi. Nikalne se pehle NTES ya 139 par confirm kijiye.</p>
+          <p className="hint">{live && "Aage ke stations ka samay anumaan hai. "}Ye private service ka data hai, Indian Railways ka nahi. Nikalne se pehle NTES ya 139 par confirm kijiye.</p>
         </section>
       )}
     </>
