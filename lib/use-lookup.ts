@@ -9,6 +9,7 @@ type Result<T> = { key: string; data?: T; error?: string };
 export function useLookup<T>(load: (q: string, signal: AbortSignal) => Promise<T>, q: string) {
   const [result, setResult] = useState<Result<T> | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const [tick, setTick] = useState(0);
   const key = `${attempt}:${q}`;
   useEffect(() => {
     if (!q) return;
@@ -17,16 +18,19 @@ export function useLookup<T>(load: (q: string, signal: AbortSignal) => Promise<T
       (data) => !ctrl.signal.aborted && setResult({ key, data }),
       (e) =>
         !ctrl.signal.aborted &&
-        setResult({ key, error: e instanceof UserError ? e.message : "Jaankari padhne mein dikkat aayi. Dobara koshish kijiye." }),
+        // A failed background refresh leaves the last good answer in place.
+        setResult((old) => old?.key === key && old.data ? old : { key, error: e instanceof UserError ? e.message : "Jaankari padhne mein dikkat aayi. Dobara koshish kijiye." }),
     );
     return () => ctrl.abort();
-  }, [load, q, key]);
+  }, [load, q, key, tick]);
   const current = result?.key === key ? result : null;
   return {
     data: q ? current?.data : undefined,
     error: q ? current?.error : undefined,
     loading: Boolean(q) && !current,
     retry: useCallback(() => setAttempt((a) => a + 1), []),
+    /** Loads again while the current answer stays on screen. */
+    refresh: useCallback(() => setTick((t) => t + 1), []),
   };
 }
 

@@ -174,6 +174,34 @@ tr.here > * { background: #fff3cc; }
 .mag.mid { background: var(--marigold); }
 .mag.strong { background: var(--stop); color: #fff; }
 .qr { display: grid; justify-items: start; gap: 1rem; }
+.matches, .answers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: .8rem; }
+.matches a { display: grid; gap: .3rem; height: 100%; align-content: start; padding: .9rem 1rem; border: 1.5px solid var(--line); border-radius: 14px; color: inherit; text-decoration: none; }
+.matches a:hover { border-color: var(--brand); }
+.side { display: flex; justify-content: space-between; gap: 1rem; font-variant-numeric: tabular-nums; }
+.side b { text-align: right; white-space: nowrap; }
+.side small { font-weight: 400; color: var(--soft); }
+.matches .hint { margin: 0; }
+.state { font-size: .95rem; color: var(--soft); }
+.state.live { color: var(--stop); font-weight: 700; }
+.state.live::before { content: ""; display: inline-block; width: .6rem; height: .6rem; margin-right: .4rem; border-radius: 50%; background: currentcolor; }
+.locate { margin: .8rem 0 0; display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; color: var(--soft); }
+.places li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.places .hint { margin: 0; }
+.filter { margin-top: 1rem; }
+.bars { display: grid; gap: .45rem; font-variant-numeric: tabular-nums; }
+.bars li { display: grid; grid-template-columns: 4.5rem 1fr 5rem; gap: .8rem; align-items: center; }
+.bars i { height: 1.3rem; border-radius: 6px; background: var(--marigold); transform-origin: left; }
+.bars b { text-align: right; }
+.quiz progress { width: 100%; height: .6rem; margin: .5rem 0 1.2rem; accent-color: var(--brand); }
+.answers { margin-top: 1rem; }
+.answers button { font: inherit; font-weight: 500; color: inherit; width: 100%; height: 100%; min-height: 3.4rem; text-align: left; padding: .7rem 1rem; border: 1.5px solid #7d86ab; border-radius: 14px; background: var(--sheet); cursor: pointer; overflow-wrap: anywhere; }
+.answers button:not([aria-disabled="true"]):hover { border-color: var(--brand); background: var(--ground); }
+.answers [aria-disabled="true"] { cursor: default; }
+.answers .right { background: #dcf3e6; border-color: var(--go); font-weight: 700; }
+.answers .wrong { background: #fdeceb; border-color: var(--stop); }
+.answers .rest { color: var(--soft); border-color: var(--line); }
+.verdict { min-height: 1.6rem; margin: 1rem 0; font-weight: 600; }
+.row { display: flex; flex-wrap: wrap; gap: .8rem; }
 .source { margin-top: 1rem; color: var(--soft); }
 
 footer { max-width: 80rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 2.5rem) 3rem; color: var(--soft); font-size: .95rem; }
@@ -253,6 +281,13 @@ footer p + p { margin-top: .6rem; }
     & .a-pulse { stroke-dasharray: 100; animation: pulse 3.2s linear infinite; }
     & .a-shake { animation: shake 3.2s linear infinite; }
     & .a-scan { animation: scan 2.4s ease-in-out infinite alternate; }
+    & .a-swing { transform-origin: 70% 5%; animation: swing 2.4s ease-in-out infinite; }
+    & .a-ball { animation: ball 2.4s ease-in-out infinite; }
+    & .a-sway { transform-origin: bottom center; animation: sway 2.6s ease-in-out infinite alternate; }
+    & .state.live::before { animation: beat .8s ease-in-out infinite alternate; }
+    & .bars i { animation: grow .7s cubic-bezier(.2, .8, .2, 1) backwards; }
+    & .quiz { animation: rise .4s cubic-bezier(.2, .8, .2, 1) backwards; }
+    & .answers .right { animation: pop .4s cubic-bezier(.2, 1.5, .4, 1); }
     & .late { animation-delay: -1.5s; }
     & [data-rest] * { animation-play-state: paused; }
   }
@@ -296,4 +331,8 @@ footer p + p { margin-top: .6rem; }
 @keyframes tune { from { transform: translateX(-22px); } to { transform: translateX(24px); } }
 @keyframes pulse { from { stroke-dashoffset: 100; } 70%, 100% { stroke-dashoffset: 0; } }
 @keyframes shake { 0%, 25%, 60%, 100% { transform: none; } 32% { transform: translate(-3px, 1px); } 39% { transform: translate(3px, -1px); } 46% { transform: translate(-3px, 0); } 53% { transform: translate(2px, 1px); } }
+@keyframes swing { 0%, 100% { transform: rotate(14deg); } 45% { transform: rotate(20deg); } 60% { transform: rotate(-24deg); } }
+@keyframes ball { 0%, 50% { transform: none; } 58% { transform: translate(-14px, 4px); } 80% { opacity: 1; transform: translate(90px, -110px); } 81%, 92% { opacity: 0; transform: none; } 100% { opacity: 1; } }
+@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+@keyframes grow { from { transform: scaleX(0); } }
 @keyframes scan { from { transform: translateY(-50px); } to { transform: translateY(54px); } }

@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { detect, matchHref } from "@/lib/detect";
 
-const examples = ["110001", "100 dollar", "Jaipur mausam", "HDFC0000001"];
+const examples = ["cricket score", "pyaaz ka bhav", "Jaipur mausam", "110001"];
 
-const hints = ["12919 train kahan hai", "Jaipur mausam", "110001 pin code", "100 dollar", "sone ka bhaav"];
+const hints = ["12919 train kahan hai", "Jaipur mausam", "110001 pin code", "live cricket score", "aloo ka bhav", "100 dollar", "sone ka bhaav"];
 const still = "PIN, train number, IFSC, sheher ya sawaal";
 
 /** Types sample searches into the empty box, one letter at a time. */

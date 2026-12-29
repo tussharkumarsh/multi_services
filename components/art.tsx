@@ -145,6 +145,67 @@ const art: Record<string, ReactNode> = {
       <path className="a-scan" d="M54 84h132" stroke={b} strokeWidth="7" strokeLinecap="round" />
     </>
   ),
+  "live-score": (
+    <>
+      <path d="M164 52h9v98h-9zM183 52h9v98h-9zM202 52h9v98h-9z" fill={w} />
+      <path className="a-hop" d="M162 40h24v9h-24zM188 40h24v9h-24z" fill={c} />
+      <g className="a-swing">
+        <path d="M98 6l14 6-16 38-14-6z" fill={c} />
+        <path d="M80 40l24 10-34 92c-4 9-30-1-26-11z" fill={b} />
+        <path d="M89 52L55 134" stroke={w} strokeWidth="4" strokeLinecap="round" opacity=".7" />
+      </g>
+      <g className="a-ball"><circle cx="128" cy="112" r="15" fill={c} /><path d="M118 102c7 6 7 14 0 20" fill="none" stroke={w} strokeWidth="3" /></g>
+    </>
+  ),
+  quiz: (
+    <>
+      <path d="M40 60l96-26 26 96-96 26z" fill={a} />
+      <g className="a-talk">
+      <rect x="78" y="14" width="104" height="126" rx="14" fill={w} />
+      <path d="M112 58c0-26 38-24 36 0-1 15-18 14-18 32" fill="none" stroke={c} strokeWidth="12" strokeLinecap="round" />
+      <circle cx="130" cy="112" r="8" fill={c} />
+      </g>
+      <path className="a-blink" d="M206 20l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill={b} />
+      <path className="a-blink late" d="M36 14l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill={b} />
+    </>
+  ),
+  "ev-charging": (
+    <>
+      <path d="M0 148h240" stroke={a} strokeWidth="6" />
+      <path d="M22 26a10 10 0 0 1 10-10h40a10 10 0 0 1 10 10v119H22z" fill={c} />
+      <path d="M32 28h40v28H32z" fill={w} />
+      <path className="a-blink" d="M56 68L38 98h13l-5 24 21-32H53z" fill={b} />
+      <path d="M82 60c26 0 14 56 40 54" fill="none" stroke={c} strokeWidth="6" strokeLinecap="round" />
+      <path className="a-dash" d="M82 60c26 0 14 56 40 54" fill="none" stroke={b} strokeWidth="4" strokeDasharray="2 12" strokeLinecap="round" />
+      <g className="a-ride">
+        <path d="M116 104l16-30c3-5 7-8 13-8h38c6 0 10 2 14 7l20 27 12 4c5 2 7 5 7 10v20H116z" fill={w} />
+        <path d="M134 100l11-20c1-2 3-3 5-3h12v23zM170 77h12c3 0 5 1 7 4l13 19h-32z" fill={c} />
+      </g>
+      <circle cx="144" cy="134" r="14" fill={c} /><circle cx="208" cy="134" r="14" fill={c} />
+      <circle cx="144" cy="134" r="5" fill={w} /><circle cx="208" cy="134" r="5" fill={w} />
+    </>
+  ),
+  "mandi-bhav": (
+    <>
+      <g className="a-hop"><circle cx="86" cy="70" r="26" fill="#d9402b" /><path d="M86 48l-12-7M86 48l12-7M86 48V36" stroke="#2f7d3b" strokeWidth="6" strokeLinecap="round" /></g>
+      <g className="a-hop late"><circle cx="152" cy="68" r="27" fill="#a8447c" /><path d="M152 41c-14 14-14 40 0 54M152 41c14 14 14 40 0 54M152 41V26" fill="none" stroke={w} strokeWidth="3" /></g>
+      <path d="M103 88c-6-22 6-44 18-54 12 10 22 32 16 54z" fill="#4f9d4a" />
+      <path d="M34 82h172l-10 70H44z" fill={b} />
+      <path d="M38 98h164M41 118h158M44 138h152" stroke={c} strokeWidth="4" />
+      <path d="M30 78h180v12H30z" fill={c} />
+    </>
+  ),
+  msp: (
+    <>
+      <g className="a-sway"><path d="M70 156C72 116 70 80 64 40" fill="none" stroke={c} strokeWidth="5" strokeLinecap="round" />
+        <path d="M64 42c-10-12-8-24 0-34 8 10 10 22 0 34zM66 62c-18-2-24-12-26-24 14 2 24 10 26 24zM66 62c14-6 18-16 16-28-12 6-18 16-16 28zM68 86c-18-2-26-12-28-24 16 2 26 10 28 24zM68 86c14-6 20-16 18-28-14 6-20 16-18 28zM70 110c-18-2-26-12-28-24 16 2 26 10 28 24zM70 110c14-6 20-16 18-28-14 6-20 16-18 28z" fill={b} /></g>
+      <g className="a-flip">
+      <circle cx="160" cy="88" r="56" fill={w} />
+      <circle cx="160" cy="88" r="45" fill="none" stroke={c} strokeWidth="4" />
+      <path d="M141 65h38M141 80h38M147 65c27 0 27 31 0 31h-6l31 25" fill="none" stroke={c} strokeWidth="8" strokeLinejoin="round" strokeLinecap="round" />
+      </g>
+    </>
+  ),
 };
 
 export const Art = ({ slug }: { slug: string }) => (

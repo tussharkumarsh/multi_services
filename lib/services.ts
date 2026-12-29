@@ -129,6 +129,51 @@ export const services: Service[] = [
     about: "Link, text ya WiFi password ka QR code banaiye aur PNG mein download kijiye.",
     source: { name: "node-qrcode", url: "https://github.com/soldair/node-qrcode" },
   },
+  {
+    slug: "ev-charging",
+    tone: "teal",
+    hi: "ईवी चार्जिंग",
+    name: "EV charging",
+    what: "Aas-paas ke charging station",
+    about: "Apne sheher ya apni jagah ke paas gaadi, scooter aur e-rickshaw ke public charging station dhoondhiye.",
+    source: { name: "Bureau of Energy Efficiency ka data, EV Charging Stations API se", url: "https://ev-charging-stations-api.vercel.app/docs" },
+  },
+  {
+    slug: "mandi-bhav",
+    tone: "marigold",
+    hi: "मंडी भाव",
+    name: "Mandi bhav",
+    what: "Sabzi, phal aur anaaj ka mandi ka daam",
+    about: "Punjab, Madhya Pradesh, Maharashtra, Uttar Pradesh aur Karnataka ki mandiyon ke taaza daam.",
+    source: { name: "Data from Mandi Price API by Shrinivas Nemagoudar (Agmarknet, data.gov.in)", url: "https://mandi-api.vercel.app" },
+  },
+  {
+    slug: "msp",
+    tone: "teal",
+    hi: "समर्थन मूल्य",
+    name: "MSP",
+    what: "Fasal ka sarkari daam, saal dar saal",
+    about: "Gehun, dhaan, sarson, daal aur doosri faslon ka sarkari nyuntam samarthan mulya (MSP) aur pichhle saalon ka daam.",
+    source: { name: "CACP aur CCEA ka data, MSP Benchmarks API se", url: "https://msp-benchmarks-api.vercel.app/docs" },
+  },
+  {
+    slug: "live-score",
+    tone: "teal",
+    hi: "लाइव स्कोर",
+    name: "Live score",
+    what: "Cricket, football aur tennis ke match",
+    about: "Aaj ke cricket, football aur tennis match ka live score. Score har minute apne aap badalta hai.",
+    source: { name: "Powered by SportScore", url: "https://sportscore.com/" },
+  },
+  {
+    slug: "quiz",
+    tone: "rani",
+    hi: "क्विज़",
+    name: "Quiz",
+    what: "10 sawaal, apna score dekhiye",
+    about: "General knowledge, science, khel, itihaas aur filmon par 10 sawaal ki quiz. Sawaal English mein hain.",
+    source: { name: "Open Trivia Database, CC BY-SA 4.0", url: "https://opentdb.com/" },
+  },
 ];
 
 export const getService = (slug: string) => {
@@ -139,8 +184,10 @@ export const getService = (slug: string) => {
 
 /** Home page order. The first service of a group gets the wide tile. */
 export const groups = [
-  { title: "Safar aur jagah", slugs: ["train-status", "weather", "pin-code"] },
+  { title: "Safar aur jagah", slugs: ["train-status", "ev-charging", "pin-code"] },
+  { title: "Khel aur manoranjan", slugs: ["live-score", "quiz", "radio"] },
+  { title: "Kheti aur mausam", slugs: ["mandi-bhav", "msp", "weather"] },
   { title: "Paisa aur bank", slugs: ["gold-silver-rate", "currency", "ifsc-code"] },
   { title: "Bhasha aur jaankari", slugs: ["translate", "wikipedia", "dictionary"] },
-  { title: "Har din", slugs: ["holidays", "radio", "earthquakes", "qr-code"] },
+  { title: "Har din", slugs: ["holidays", "earthquakes", "qr-code"] },
 ];

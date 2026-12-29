@@ -1,8 +1,13 @@
+import { crops } from "./crops";
 import { currencies } from "./currencies";
 
 export type Match = { slug: string; q: string; label: string };
 
 const go = (slug: string, q: string, label: string): Match => ({ slug, q, label });
+
+const mspSlug: Record<string, string> = {
+  Wheat: "wheat", Maize: "maize", Mustard: "rapeseed-mustard", Soyabean: "soyabean-yellow", Cotton: "cotton-medium-staple",
+};
 
 /** Works out which service the visitor wants from whatever they typed. Best guess first. */
 export function detect(input: string): Match[] {
@@ -31,6 +36,17 @@ export function detect(input: string): Match[] {
   const strip = (re: RegExp) => text.replace(re, " ").replace(/\b(ka|ki|ke|in|of|the|aaj|today)\b/gi, " ").replace(/\s+/g, " ").trim();
 
   if (has(/\b(gold|sona|sone|silver|chandi)\b|सोना|चांदी/)) return [go("gold-silver-rate", "", "Sone aur chandi ka bhaav dekhiye")];
+  if (has(/\b(score|cricket|ipl|match)\b|क्रिकेट|स्कोर/)) return [go("live-score", "", "Live cricket score dekhiye")];
+  if (has(/\b(football|tennis)\b/)) return [go("live-score", "", "Live score dekhiye")];
+  const crop = crops.find((c) => c.words.some((w) => lower.split(" ").includes(w)));
+  if (has(/\bmsp\b|samarthan mul|समर्थन/)) return [go("msp", (crop && mspSlug[crop.name]) ?? "", "Faslon ka MSP dekhiye")];
+  if (has(/\bquiz\b|क्विज/)) return [go("quiz", "", "Quiz kheliye")];
+  const ev = /\b(ev|charging|chargers?|stations?)\b/gi;
+  if (has(/\bev\b|\bcharg(ing|er)/)) {
+    const place = strip(ev);
+    return [go("ev-charging", place, place ? `${place} ke EV charging station dekhiye` : "EV charging station dekhiye")];
+  }
+  if (has(/\b(mandi|bhaa?v|daam|rate)\b|मंडी|भाव/)) return [go("mandi-bhav", crop?.name ?? "", crop ? `${crop.label} ka mandi bhav dekhiye` : "Mandi bhav dekhiye")];
   if (has(/\b(holidays?|chh?utt?i(yan)?)\b|छुट्ट/)) return [go("holidays", "", "Sarkari chhuttiyan dekhiye")];
   if (has(/\b(earthquakes?|bhu[k]?amp)\b|भूकंप/)) return [go("earthquakes", "", "Taaza bhukamp dekhiye")];
   if (has(/\b(radio|fm)\b|रेडियो/)) return [go("radio", "", "Live radio suniye")];
@@ -48,6 +64,7 @@ export function detect(input: string): Match[] {
   const words = text.split(" ").length;
   const latin = /^[a-z' -]+$/i.test(text);
   const out: Match[] = [];
+  if (crop && words === 1) out.push(go("mandi-bhav", crop.name, `${crop.label} ka mandi bhav`));
   if (words <= 3) out.push(go("weather", text, `${text} ka mausam`), go("pin-code", text, `${text} ka PIN code`));
   if (words === 1 && latin) out.push(go("dictionary", lower, `"${text}" ka matlab`));
   if (words <= 6) out.push(go("wikipedia", text, `Wikipedia par ${text}`));

@@ -15,7 +15,7 @@ export default async function Home() {
         <Scene />
         <div className="hero-in">
           <h1><span>Roz ke sawaal,</span> <span>turant jawab.</span></h1>
-          <p>Train, mausam, PIN code, sone ka bhaav aur baaki {services.length - 4} services. Free, bina login.</p>
+          <p>Train, live score, mandi bhav, mausam aur baaki {services.length - 4} services. Free, bina login.</p>
           <SmartSearch />
         </div>
       </section>

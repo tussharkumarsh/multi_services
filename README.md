@@ -26,6 +26,11 @@ http://localhost:3000 kholiye. Train status ke liye `.env.example` ko `.env.loca
 | `/wikipedia` | Wikipedia | CC BY-SA |
 | `/radio` | Radio Browser | |
 | `/earthquakes` | USGS | |
+| `/live-score` | SportScore | Free, lekin page par "Powered by SportScore" ka link dikhana zaroori hai. Ek IP se din mein 10,000 requests |
+| `/mandi-bhav` | Mandi Price API (Agmarknet) | Sirf 5 rajya. Server ke through, CDN par 3 ghante cache. Page par unka credit zaroori hai |
+| `/msp` | MSP Benchmarks API (CACP, CCEA) | |
+| `/ev-charging` | EV Charging Stations API (BEE), Nominatim | List 26 October 2025 tak ki. BEE ka credit page par zaroori hai |
+| `/quiz` | Open Trivia Database | CC BY-SA. Ek IP se 5 second mein ek request |
 | `/qr-code` | Browser mein hi banta hai | Koi API nahi |
 
 ## Nayi service jodna
