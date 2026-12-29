@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Devanagari, Anek_Latin } from "next/font/google";
+import localFont from "next/font/local";
 import Link from "next/link";
 import { MotionToggle } from "@/components/motion";
 import { skyScript } from "@/components/scene";
 import "./globals.css";
 
-const latin = Anek_Latin({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--latin" });
-const deva = Anek_Devanagari({ subsets: ["devanagari"], axes: ["wdth"], variable: "--deva" });
+// Trimmed copies keep the page light; README says how to rebuild them.
+const latin = localFont({ src: "./fonts/anek-latin.woff2", weight: "400 800", variable: "--latin", declarations: [{ prop: "font-stretch", value: "100% 118%" }] });
+// Holds only the letters used in service names. Other Hindi text uses the phone's own font.
+const deva = localFont({ src: "./fonts/anek-devanagari-labels.woff2", weight: "500 800", variable: "--deva", adjustFontFallback: false });
 
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 

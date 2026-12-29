@@ -10,7 +10,7 @@
   --go: #0a7147;
   --stop: #b3261e;
   --line: #d5dbec;
-  --sans: var(--latin), var(--deva), system-ui, sans-serif;
+  --sans: var(--latin), system-ui, sans-serif;
   color-scheme: light;
 }
 .tone-indigo { --bg: #dfe4ff; --art-a: #98a4f5; --art-b: #ffab1a; --art-c: #2a36a5; --tint: #eef0ff; }
@@ -42,7 +42,7 @@ a { color: var(--brand); text-underline-offset: .18em; }
 .motion:hover { text-decoration: underline; }
 .m-off, [data-motion="off"] .m-on { display: none; }
 [data-motion="off"] .m-off { display: inline; }
-.brand [lang] { font-weight: 500; }
+.brand [lang] { font-family: var(--deva), sans-serif; font-weight: 500; position: relative; top: .2em; }
 
 input, select, textarea, .btn { font: inherit; color: inherit; min-height: 3.2rem; border-radius: 12px; }
 input, select, textarea { width: 100%; border: 1.5px solid #7d86ab; background: var(--sheet); padding: .55rem .95rem; }

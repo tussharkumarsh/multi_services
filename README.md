@@ -34,3 +34,13 @@ http://localhost:3000 kholiye. Train status ke liye `.env.example` ko `.env.loca
 2. `components/tools/` mein tool banaiye. `useLookup` aur `useParam` loading, error aur URL sambhalte hain.
 3. `app/<slug>/page.tsx` banaiye, kisi purane page ki tarah.
 4. Home ke search box se kholna ho to `lib/detect.ts` mein rule daliye.
+
+## Fonts
+
+`app/fonts` mein Anek Latin aur Anek Devanagari (SIL Open Font License) ki chhoti copies hain, taaki page jaldi khule. Devanagari file mein sirf service ke naamon ke akshar hain. Naya Hindi naam jodne par use [Google Fonts ki original file](https://github.com/google/fonts/tree/main/ofl/anekdevanagari) se dobara banaiye:
+
+```bash
+pip install fonttools brotli
+fonttools varLib.instancer "AnekDevanagari[wdth,wght].ttf" wght=500:800 wdth=100 -o d.ttf
+pyftsubset d.ttf --text="<saare Hindi naam> अ" --layout-features="*" --flavor=woff2 --output-file=app/fonts/anek-devanagari-labels.woff2
+```
