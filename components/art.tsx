@@ -1,0 +1,154 @@
+import { ViewTransition, type ReactNode } from "react";
+
+/* One drawing per service, on a 240 x 160 board. Plain shapes keep each under a kilobyte.
+   a: light, b: accent, c: dark, taken from the tile's tone. */
+const a = "var(--art-a)", b = "var(--art-b)", c = "var(--art-c)", w = "#fff";
+
+const art: Record<string, ReactNode> = {
+  "train-status": (
+    <>
+      <path d="M0 142h240" stroke={a} strokeWidth="5" />
+      <path className="a-track" d="M-24 142v12M8 142v12M40 142v12M72 142v12M104 142v12M136 142v12M168 142v12M200 142v12M232 142v12" stroke={a} strokeWidth="6" opacity=".55" />
+      <g className="a-ride">
+      <path d="M0 48h148c40 0 68 34 78 66 4 12-4 20-16 20H0z" fill={w} />
+      <path d="M0 98h217c5 6 8 11 9 16 4 12-4 20-16 20H0z" fill={b} />
+      <path d="M150 60c25 1 43 17 54 34h-44c-6 0-10-4-10-10z" fill={c} />
+      <path d="M14 62h26v24H14zM52 62h26v24H52zM90 62h26v24H90z" fill={c} />
+      <path d="M0 110h200" stroke={w} strokeWidth="4" />
+      <circle cx="207" cy="116" r="6" fill={w} />
+      <path d="M22 134h40v8H22zM120 134h40v8h-40z" fill={c} />
+      </g>
+    </>
+  ),
+  weather: (
+    <>
+      <circle cx="158" cy="58" r="36" fill={b} />
+      <path className="a-spin" d="M158 6v10M158 100v10M106 58h10M200 58h10M121 21l8 8M195 21l-8 8" stroke={b} strokeWidth="7" strokeLinecap="round" />
+      <path className="a-drift" d="M66 118a30 30 0 0 1 4-60 42 42 0 0 1 80 8 27 27 0 0 1 4 52z" fill={w} />
+      <g className="a-rain" stroke={c} strokeWidth="7" strokeLinecap="round"><path d="M76 130l-7 18" /><path d="M106 130l-7 18" /><path d="M136 130l-7 18" /></g>
+    </>
+  ),
+  "pin-code": (
+    <>
+      <path d="M22 92l62-22 66 22 68-22v66l-68 22-66-22-62 22z" fill={w} />
+      <path d="M84 70v66M150 92v66" stroke={a} strokeWidth="4" />
+      <path className="a-dash" d="M36 124c30-22 50 10 78-8s56-6 88-22" fill="none" stroke={c} strokeWidth="5" strokeDasharray="2 12" strokeLinecap="round" />
+      <g className="a-hop">
+      <path d="M128 112C100 82 92 66 92 48a36 36 0 0 1 72 0c0 18-8 34-36 64z" fill={b} />
+      <circle cx="128" cy="47" r="14" fill={w} />
+      </g>
+    </>
+  ),
+  "gold-silver-rate": (
+    <>
+      <path d="M22 148l14-42h78l14 42zM126 148l14-42h78l14 42z" fill={b} />
+      <g className="a-drop">
+        <path d="M74 100l14-42h78l14 42z" fill={b} />
+        <path d="M88 58h78l-8 14H96z" fill={a} />
+      </g>
+      <path d="M36 106h78l-8 14H44zM140 106h78l-8 14h-62z" fill={a} />
+      <path className="a-blink" d="M196 18l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill={c} />
+      <path className="a-blink late" d="M46 46l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill={c} />
+    </>
+  ),
+  currency: (
+    <>
+      <g className="a-flip">
+      <circle cx="92" cy="88" r="58" fill={b} />
+      <circle cx="92" cy="88" r="46" fill="none" stroke={c} strokeWidth="4" />
+      <path d="M72 64h40M72 80h40M78 64c28 0 28 32 0 32h-6l32 26" fill="none" stroke={c} strokeWidth="8" strokeLinejoin="round" strokeLinecap="round" />
+      </g>
+      <g className="a-flip late">
+      <circle cx="176" cy="100" r="46" fill={w} />
+      <circle cx="176" cy="100" r="36" fill="none" stroke={c} strokeWidth="4" />
+      <path d="M190 88c-4-8-28-9-28 3s29 7 29 19-26 12-30 2M176 74v52" fill="none" stroke={c} strokeWidth="7" strokeLinecap="round" />
+      </g>
+    </>
+  ),
+  "ifsc-code": (
+    <>
+      <path d="M120 24l92 38H28z" fill={c} />
+      <g className="a-coin"><circle cx="120" cy="12" r="11" fill={b} /><path d="M120 6v12" stroke={c} strokeWidth="3" /></g>
+      <path d="M36 66h168v12H36zM28 136h184v14H28z" fill={c} />
+      <path d="M48 82h20v50H48zM90 82h20v50H90zM130 82h20v50h-20zM172 82h20v50h-20z" fill={w} />
+    </>
+  ),
+  translate: (
+    <>
+      <g className="a-talk">
+      <path d="M34 14h84a16 16 0 0 1 16 16v48a16 16 0 0 1-16 16H66l-26 22V94h-6a16 16 0 0 1-16-16V30a16 16 0 0 1 16-16z" fill={w} />
+      <text x="76" y="74" textAnchor="middle" fontSize="54" fontWeight="800" fill={c} style={{ fontFamily: "var(--deva)" }}>अ</text>
+      </g>
+      <g className="a-talk late">
+      <path d="M126 58h78a16 16 0 0 1 16 16v44a16 16 0 0 1-16 16h-4v20l-26-20h-48a16 16 0 0 1-16-16V74a16 16 0 0 1 16-16z" fill={b} />
+      <text x="165" y="114" textAnchor="middle" fontSize="50" fontWeight="800" fill={c}>A</text>
+      </g>
+    </>
+  ),
+  wikipedia: (
+    <>
+      <circle cx="120" cy="76" r="60" fill={w} />
+      <path d="M60 76h120M120 16v120M72 42c30 16 66 16 96 0M72 110c30-16 66-16 96 0" fill="none" stroke={c} strokeWidth="4" />
+      <ellipse className="a-globe" cx="120" cy="76" rx="28" ry="60" fill="none" stroke={c} strokeWidth="4" />
+      <path d="M176 22a78 78 0 0 1 0 108" fill="none" stroke={b} strokeWidth="8" strokeLinecap="round" />
+      <path d="M120 142v10M86 154h68" stroke={b} strokeWidth="8" strokeLinecap="round" />
+    </>
+  ),
+  dictionary: (
+    <>
+      <path d="M120 44C96 24 58 22 22 30v98c36-8 74-6 98 14 24-20 62-22 98-14V30c-36-8-74-6-98 14z" fill={w} />
+      <path d="M120 44v98" stroke={a} strokeWidth="5" />
+      <path className="a-page" d="M120 44c24-20 62-22 98-14v98c-36-8-74-6-98 14z" fill={a} />
+      <path d="M42 54c18-3 38-1 58 8M42 76c18-3 38-1 58 8M42 98c18-3 38-1 58 8M140 84c20-9 40-11 58-8M140 106c20-9 40-11 58-8" fill="none" stroke={c} strokeWidth="5" strokeLinecap="round" />
+      <path className="a-flap" d="M160 22h28v46l-14-12-14 12z" fill={b} />
+    </>
+  ),
+  holidays: (
+    <>
+      <g className="a-flame">
+      <path d="M120 12c20 24 28 38 28 52a28 28 0 0 1-56 0c0-14 8-28 28-52z" fill={b} />
+      <path d="M120 44c9 11 12 17 12 24a12 12 0 0 1-24 0c0-7 3-13 12-24z" fill={w} />
+      </g>
+      <path d="M30 88h180c-6 36-42 58-90 58S36 124 30 88z" fill={c} />
+      <path d="M44 106h152" stroke={b} strokeWidth="7" strokeDasharray="1 17" strokeLinecap="round" />
+      <path d="M92 146h56l8 10H84z" fill={c} />
+      <path className="a-blink" d="M28 40l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill={b} />
+      <path className="a-blink late" d="M206 26l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill={b} />
+    </>
+  ),
+  radio: (
+    <>
+      <path d="M66 46L172 8" stroke={c} strokeWidth="6" strokeLinecap="round" />
+      <path className="a-blink" d="M188 2a18 18 0 0 1 4 22M202-4a32 32 0 0 1 6 36" fill="none" stroke={b} strokeWidth="5" strokeLinecap="round" />
+      <rect x="24" y="44" width="192" height="106" rx="16" fill={w} />
+      <circle cx="80" cy="97" r="36" fill={c} />
+      <circle className="a-beat" cx="80" cy="97" r="20" fill={b} />
+      <circle cx="80" cy="97" r="7" fill={w} />
+      <rect x="132" y="62" width="68" height="30" rx="5" fill={a} />
+      <path className="a-tune" d="M166 62v30" stroke={b} strokeWidth="5" />
+      <circle cx="146" cy="120" r="12" fill={b} /><circle cx="186" cy="120" r="12" fill={b} />
+    </>
+  ),
+  earthquakes: (
+    <>
+      <path className="a-pulse" pathLength="100" d="M0 74h52l12-22 14 54 16-92 18 124 16-90 14 40 10-14h88" fill="none" stroke={b} strokeWidth="8" strokeLinejoin="round" strokeLinecap="round" />
+      <path className="a-shake" d="M0 132l70-6 16 12 22-20 20 18 24-10 88 6v28H0z" fill={w} />
+    </>
+  ),
+  "qr-code": (
+    <>
+      <rect x="66" y="4" width="108" height="170" rx="16" fill={c} />
+      <rect x="76" y="20" width="88" height="130" rx="4" fill={w} />
+      <path d="M84 34h28v28H84zM128 34h28v28h-28zM84 78h28v28H84z" fill={c} />
+      <path d="M92 42h12v12H92zM136 42h12v12h-12zM92 86h12v12H92z" fill={w} />
+      <path d="M118 34h6v14h-6zM118 56h6v12h-6zM128 70h10v10h-10zM146 70h10v18h-10zM128 88h10v18h-10zM144 96h12v10h-12zM118 78h6v10h-6zM84 68h14v6H84z" fill={c} />
+      <path className="a-scan" d="M54 84h132" stroke={b} strokeWidth="7" strokeLinecap="round" />
+    </>
+  ),
+};
+
+export const Art = ({ slug }: { slug: string }) => (
+  <ViewTransition name={`art-${slug}`} share="morph" default="none">
+    <svg className="art" viewBox="0 0 240 160" aria-hidden="true">{art[slug]}</svg>
+  </ViewTransition>
+);

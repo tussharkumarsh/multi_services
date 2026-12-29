@@ -1,5 +1,7 @@
 export type Service = {
   slug: string;
+  /** Colour family of its tile and page banner; see the .tone-* rules. */
+  tone: "indigo" | "marigold" | "teal" | "rani" | "sky";
   hi: string;
   name: string;
   /** One line on the home board: what you type and what you get. */
@@ -12,6 +14,7 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "train-status",
+    tone: "indigo",
     hi: "ट्रेन",
     name: "Train status",
     what: "Train number se live status aur time table",
@@ -20,6 +23,7 @@ export const services: Service[] = [
   },
   {
     slug: "pin-code",
+    tone: "marigold",
     hi: "पिन कोड",
     name: "PIN code",
     what: "PIN se post office, ya jagah se PIN",
@@ -28,6 +32,7 @@ export const services: Service[] = [
   },
   {
     slug: "ifsc-code",
+    tone: "indigo",
     hi: "बैंक शाखा",
     name: "IFSC code",
     what: "Bank branch ka pata, MICR, NEFT aur UPI",
@@ -36,6 +41,7 @@ export const services: Service[] = [
   },
   {
     slug: "weather",
+    tone: "sky",
     hi: "मौसम",
     name: "Weather",
     what: "Apne sheher ka aaj aur agle dino ka mausam",
@@ -44,6 +50,7 @@ export const services: Service[] = [
   },
   {
     slug: "currency",
+    tone: "teal",
     hi: "मुद्रा",
     name: "Currency converter",
     what: "Dollar, dirham, euro se rupaye",
@@ -52,6 +59,7 @@ export const services: Service[] = [
   },
   {
     slug: "gold-silver-rate",
+    tone: "marigold",
     hi: "सोना चांदी",
     name: "Gold and silver rate",
     what: "24, 22 aur 18 carat ka bhaav, wazan ke hisaab se",
@@ -60,6 +68,7 @@ export const services: Service[] = [
   },
   {
     slug: "holidays",
+    tone: "rani",
     hi: "छुट्टियां",
     name: "Public holidays",
     what: "Kendra aur rajya sarkar ki chhuttiyan",
@@ -68,6 +77,7 @@ export const services: Service[] = [
   },
   {
     slug: "translate",
+    tone: "rani",
     hi: "अनुवाद",
     name: "Translate",
     what: "English aur Bharatiya bhashaon ke beech",
@@ -76,6 +86,7 @@ export const services: Service[] = [
   },
   {
     slug: "dictionary",
+    tone: "sky",
     hi: "शब्दकोश",
     name: "English dictionary",
     what: "Word ka matlab, uchcharan aur example",
@@ -84,6 +95,7 @@ export const services: Service[] = [
   },
   {
     slug: "wikipedia",
+    tone: "indigo",
     hi: "जानकारी",
     name: "Wikipedia search",
     what: "Kisi bhi vishay par, Hindi ya English mein",
@@ -92,6 +104,7 @@ export const services: Service[] = [
   },
   {
     slug: "radio",
+    tone: "marigold",
     hi: "रेडियो",
     name: "Live radio",
     what: "Hindi, Punjabi, Tamil aur aur bhi stations",
@@ -100,6 +113,7 @@ export const services: Service[] = [
   },
   {
     slug: "earthquakes",
+    tone: "teal",
     hi: "भूकंप",
     name: "Earthquakes",
     what: "Bharat aur aas-paas ke taaza bhukamp",
@@ -108,6 +122,7 @@ export const services: Service[] = [
   },
   {
     slug: "qr-code",
+    tone: "sky",
     hi: "क्यूआर",
     name: "QR code maker",
     what: "Link, text ya WiFi ka QR code",
@@ -121,3 +136,11 @@ export const getService = (slug: string) => {
   if (!s) throw new Error(`Unknown service: ${slug}`);
   return s;
 };
+
+/** Home page order. The first service of a group gets the wide tile. */
+export const groups = [
+  { title: "Safar aur jagah", slugs: ["train-status", "weather", "pin-code"] },
+  { title: "Paisa aur bank", slugs: ["gold-silver-rate", "currency", "ifsc-code"] },
+  { title: "Bhasha aur jaankari", slugs: ["translate", "wikipedia", "dictionary"] },
+  { title: "Har din", slugs: ["holidays", "radio", "earthquakes", "qr-code"] },
+];

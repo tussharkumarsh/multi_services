@@ -1,14 +1,38 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { detect, matchHref } from "@/lib/detect";
 
 const examples = ["110001", "100 dollar", "Jaipur mausam", "HDFC0000001"];
 
+const hints = ["12919 train kahan hai", "Jaipur mausam", "110001 pin code", "100 dollar", "sone ka bhaav"];
+const still = "PIN, train number, IFSC, sheher ya sawaal";
+
+/** Types sample searches into the empty box, one letter at a time. */
+function useTypedHint() {
+  const [hint, setHint] = useState(still);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let i = 0, n = 0;
+    const t = setInterval(() => {
+      if (document.hidden) return;
+      if (document.documentElement.dataset.motion === "off") return setHint(still);
+      n++;
+      const word = hints[i];
+      // Letters appear, the word rests, then the next one starts.
+      if (n > word.length + 18) { n = 0; i = (i + 1) % hints.length; }
+      else if (n <= word.length) setHint(word.slice(0, n));
+    }, 90);
+    return () => clearInterval(t);
+  }, []);
+  return hint;
+}
+
 export function SmartSearch() {
   const [text, setText] = useState("");
   const router = useRouter();
+  const hint = useTypedHint();
   const matches = detect(text);
   return (
     <form
@@ -19,10 +43,10 @@ export function SmartSearch() {
         if (matches[0]) router.push(matchHref(matches[0]));
       }}
     >
-      <label htmlFor="smart">Kya jaanna hai?</label>
+      <label htmlFor="smart">Kya jaanna hai? PIN, train number, IFSC, sheher ya sawaal likhiye</label>
       <div className="search-row">
         <input id="smart" value={text} onChange={(e) => setText(e.target.value)} maxLength={200} autoComplete="off"
-          placeholder="PIN, train number, IFSC, sheher ya sawaal" />
+          placeholder={hint} />
         <button className="btn">Dekhiye</button>
       </div>
       <div className="smart-out" aria-live="polite">

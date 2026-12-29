@@ -22,6 +22,11 @@ export function detect(input: string): Match[] {
     if (cur) return [go("currency", `${money[1]} ${cur.code}`, `${money[1]} ${cur.code.toUpperCase()} ko rupaye mein badliye`)];
   }
 
+  const train = lower.match(/^(?:train\s*)?(\d{5})\b/);
+  if (train) return [go("train-status", train[1], `Train ${train[1]} ka status dekhiye`)];
+  const code = lower.match(/^(?:pin(?: ?code)?\s*)?([1-9]\d{5})\b/);
+  if (code) return [go("pin-code", code[1], `PIN code ${code[1]} dekhiye`)];
+
   const has = (re: RegExp) => re.test(lower);
   const strip = (re: RegExp) => text.replace(re, " ").replace(/\b(ka|ki|ke|in|of|the|aaj|today)\b/gi, " ").replace(/\s+/g, " ").trim();
 

@@ -30,7 +30,7 @@ http://localhost:3000 kholiye. Train status ke liye `.env.example` ko `.env.loca
 
 ## Nayi service jodna
 
-1. `lib/services.ts` mein entry daliye.
+1. `lib/services.ts` mein entry daliye (`tone` ke saath) aur slug ko kisi `groups` mein jodiye. Uska chitra `components/art.tsx` mein banaiye.
 2. `components/tools/` mein tool banaiye. `useLookup` aur `useParam` loading, error aur URL sambhalte hain.
 3. `app/<slug>/page.tsx` banaiye, kisi purane page ki tarah.
 4. Home ke search box se kholna ho to `lib/detect.ts` mein rule daliye.

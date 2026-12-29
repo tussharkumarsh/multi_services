@@ -1,35 +1,34 @@
-import Link from "next/link";
+import { RestOffscreen } from "@/components/motion";
+import { Scene } from "@/components/scene";
 import { SmartSearch } from "@/components/smart-search";
+import { Tile } from "@/components/tile";
 import { liveFigures } from "@/lib/live";
-import { services } from "@/lib/services";
+import { groups, services } from "@/lib/services";
 
 export default async function Home() {
   const live = await liveFigures();
   if (!process.env.RAILRADAR_API_KEY) live["train-status"] = "Jald aa raha hai";
   return (
     <main>
-      <section className="platform">
-        <div className="signboard">
-          <h1><span lang="hi">सुविधा</span><span>Suvidha</span></h1>
-          <p>Roz ke kaam ki {services.length} services. Free, bina login.</p>
+      <RestOffscreen />
+      <section className="hero">
+        <Scene />
+        <div className="hero-in">
+          <h1><span>Roz ke sawaal,</span> <span>turant jawab.</span></h1>
+          <p>Train, mausam, PIN code, sone ka bhaav aur baaki {services.length - 4} services. Free, bina login.</p>
           <SmartSearch />
         </div>
-        <div className="posts" aria-hidden="true"><i /><i /></div>
       </section>
-      <section id="services" className="departures">
-        <h2>Services</h2>
-        <ul>
-          {services.map((s) => (
-            <li key={s.slug}>
-              <Link href={`/${s.slug}`}>
-                <span className="hi" lang="hi">{s.hi}</span>
-                <span className="nm">{s.name}<small>{s.what}</small></span>
-                {live[s.slug] && <span className="lv">{live[s.slug]}</span>}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div id="services" className="groups">
+        {groups.map((g) => (
+          <section key={g.title}>
+            <h2>{g.title}</h2>
+            <ul className="tiles">
+              {g.slugs.map((x, i) => <Tile key={x} slug={x} live={live[x]} wide={i === 0 && g.slugs.length === 3} />)}
+            </ul>
+          </section>
+        ))}
+      </div>
     </main>
   );
 }

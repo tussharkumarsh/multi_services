@@ -1,7 +1,9 @@
 import { Suspense, type ReactNode } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { getService, services } from "@/lib/services";
+import { getService, groups } from "@/lib/services";
+import { Art } from "./art";
+import { RestOffscreen } from "./motion";
+import { Tile } from "./tile";
 
 export function serviceMeta(slug: string): Metadata {
   const s = getService(slug);
@@ -10,20 +12,27 @@ export function serviceMeta(slug: string): Metadata {
 
 export function ServicePage({ slug, children }: { slug: string; children: ReactNode }) {
   const s = getService(slug);
-  const i = services.indexOf(s);
-  const next = [1, 2, 3].map((n) => services[(i + n) % services.length]);
+  const group = groups.find((g) => g.slugs.includes(slug))!;
   return (
     <main className="service">
-      <header className="nameboard">
-        <h1><span lang="hi">{s.hi}</span><span>{s.name}</span></h1>
+      <RestOffscreen />
+      <header className={`banner tone-${s.tone}`}>
+        <div>
+          <h1>{s.name} <span lang="hi">{s.hi}</span></h1>
+          <p>{s.about}</p>
+        </div>
+        <Art slug={slug} />
       </header>
-      <p className="about">{s.about}</p>
-      <div className="tool"><Suspense fallback={<p className="loading">Khul raha hai</p>}>{children}</Suspense></div>
-      <p className="source">Jaankari ka source: <a href={s.source.url} rel="noopener" target="_blank">{s.source.name}</a></p>
-      <nav className="more" aria-label="Aur services">
-        {next.map((n) => <Link key={n.slug} href={`/${n.slug}`}><span lang="hi">{n.hi}</span> {n.name}</Link>)}
-        <Link href="/#services">Sabhi services</Link>
-      </nav>
+      <div className="body">
+        <div className="tool"><Suspense fallback={<p className="loading">Khul raha hai</p>}>{children}</Suspense></div>
+        <p className="source">Jaankari ka source: <a href={s.source.url} rel="noopener" target="_blank">{s.source.name}</a></p>
+        <nav aria-label={group.title}>
+          <h2>{group.title}</h2>
+          <ul className="tiles">
+            {group.slugs.filter((x) => x !== slug).map((x) => <Tile key={x} slug={x} />)}
+          </ul>
+        </nav>
+      </div>
     </main>
   );
 }
