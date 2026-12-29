@@ -1,0 +1,36 @@
+# Suvidha
+
+Roz ke kaam ki services ek website par, free public APIs se. Next.js 16, TypeScript.
+
+## Chalaiye
+
+```bash
+npm install
+npm run dev
+```
+
+http://localhost:3000 kholiye. Train status ke liye `.env.example` ko `.env.local` naam se copy karke RailRadar key daliye. Baaki services bina key ke chalti hain.
+
+## Services aur unke sources
+
+| Page | Source | Dhyan dijiye |
+|---|---|---|
+| `/train-status` | RailRadar | Key chahiye. Free plan mein mahine ke 500 requests |
+| `/pin-code` | api.postalpincode.in | |
+| `/ifsc-code` | Razorpay IFSC | |
+| `/weather` | MET Norway, OpenStreetMap Nominatim | Dono ka naam page par dikhana zaroori hai. Nominatim par autocomplete mana hai |
+| `/currency`, `/gold-silver-rate` | fawazahmed0 currency-api | Rate din mein ek baar badalta hai |
+| `/holidays` | India Public Holidays API | Server ke through, CDN par ek din cache |
+| `/translate` | MyMemory | Roz ki free limit hai. Commercial use se pehle unse likhit anumati lijiye |
+| `/dictionary` | freedictionaryapi.com (Wiktionary) | CC BY-SA |
+| `/wikipedia` | Wikipedia | CC BY-SA |
+| `/radio` | Radio Browser | |
+| `/earthquakes` | USGS | |
+| `/qr-code` | Browser mein hi banta hai | Koi API nahi |
+
+## Nayi service jodna
+
+1. `lib/services.ts` mein entry daliye.
+2. `components/tools/` mein tool banaiye. `useLookup` aur `useParam` loading, error aur URL sambhalte hain.
+3. `app/<slug>/page.tsx` banaiye, kisi purane page ki tarah.
+4. Home ke search box se kholna ho to `lib/detect.ts` mein rule daliye.

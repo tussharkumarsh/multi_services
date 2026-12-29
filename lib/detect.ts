@@ -1,0 +1,53 @@
+import { currencies } from "./currencies";
+
+export type Match = { slug: string; q: string; label: string };
+
+const go = (slug: string, q: string, label: string): Match => ({ slug, q, label });
+
+/** Works out which service the visitor wants from whatever they typed. Best guess first. */
+export function detect(input: string): Match[] {
+  const text = input.trim().replace(/\s+/g, " ");
+  if (!text) return [];
+  const compact = text.replace(/\s/g, "").toUpperCase();
+  const lower = text.toLowerCase();
+
+  if (/^[1-9]\d{5}$/.test(compact)) return [go("pin-code", compact, `PIN code ${compact} dekhiye`)];
+  if (/^\d{5}$/.test(compact)) return [go("train-status", compact, `Train ${compact} ka status dekhiye`)];
+  if (/^[A-Z]{4}0[A-Z0-9]{6}$/.test(compact)) return [go("ifsc-code", compact, `${compact} ki bank branch dekhiye`)];
+  if (/^https?:\/\/\S+$/i.test(text)) return [go("qr-code", text, "Is link ka QR code banaiye")];
+
+  const money = lower.match(/^(\d+(?:\.\d+)?)\s*([a-z$€£]+)/);
+  if (money) {
+    const cur = currencies.find((c) => c.code === money[2] || c.words.includes(money[2]));
+    if (cur) return [go("currency", `${money[1]} ${cur.code}`, `${money[1]} ${cur.code.toUpperCase()} ko rupaye mein badliye`)];
+  }
+
+  const has = (re: RegExp) => re.test(lower);
+  const strip = (re: RegExp) => text.replace(re, " ").replace(/\b(ka|ki|ke|in|of|the|aaj|today)\b/gi, " ").replace(/\s+/g, " ").trim();
+
+  if (has(/\b(gold|sona|sone|silver|chandi)\b|सोना|चांदी/)) return [go("gold-silver-rate", "", "Sone aur chandi ka bhaav dekhiye")];
+  if (has(/\b(holidays?|chh?utt?i(yan)?)\b|छुट्ट/)) return [go("holidays", "", "Sarkari chhuttiyan dekhiye")];
+  if (has(/\b(earthquakes?|bhu[k]?amp)\b|भूकंप/)) return [go("earthquakes", "", "Taaza bhukamp dekhiye")];
+  if (has(/\b(radio|fm)\b|रेडियो/)) return [go("radio", "", "Live radio suniye")];
+  const wx = /\b(weather|mausam|temperature)\b|मौसम/gi;
+  if (wx.test(lower)) {
+    const place = strip(wx);
+    return [go("weather", place, place ? `${place} ka mausam dekhiye` : "Mausam dekhiye")];
+  }
+  const pin = /\b(pin ?code|pin|post office)\b/gi;
+  if (pin.test(lower)) {
+    const place = strip(pin);
+    return [go("pin-code", place, place ? `${place} ka PIN code dekhiye` : "PIN code dekhiye")];
+  }
+
+  const words = text.split(" ").length;
+  const latin = /^[a-z' -]+$/i.test(text);
+  const out: Match[] = [];
+  if (words <= 3) out.push(go("weather", text, `${text} ka mausam`), go("pin-code", text, `${text} ka PIN code`));
+  if (words === 1 && latin) out.push(go("dictionary", lower, `"${text}" ka matlab`));
+  if (words <= 6) out.push(go("wikipedia", text, `Wikipedia par ${text}`));
+  out.push(go("translate", text, `"${text.length > 24 ? text.slice(0, 24) + "…" : text}" ko translate kijiye`));
+  return out;
+}
+
+export const matchHref = (m: Match) => `/${m.slug}${m.q ? `?q=${encodeURIComponent(m.q)}` : ""}`;
