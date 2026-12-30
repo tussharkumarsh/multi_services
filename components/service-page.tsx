@@ -1,14 +1,12 @@
 import { Suspense, type ReactNode } from "react";
-import type { Metadata } from "next";
 import Link from "next/link";
+import { help } from "@/lib/help";
 import { getService, groups } from "@/lib/services";
+import { facts, pageMeta, site } from "@/lib/site";
 import { Art, Icon } from "./art";
 import { RestOffscreen } from "./motion";
 
-export function serviceMeta(slug: string): Metadata {
-  const s = getService(slug);
-  return { title: `${s.name} (${s.hi})`, description: s.about, alternates: { canonical: `/${slug}` } };
-}
+export const serviceMeta = (slug: string) => pageMeta(`/${slug}`, help[slug].title, getService(slug).about, slug);
 
 /** Short forms whose answer sits beside the fields on wide screens. */
 const beside = ["calculator", "land-area", "currency", "gold-silver-rate", "qr-code", "photo-resize", "msp"];
@@ -40,6 +38,10 @@ export function ServicePage({ slug, children }: { slug: string; children: ReactN
         ))}
       </nav>
       <main>
+        <script type="application/ld+json" dangerouslySetInnerHTML={facts({ "@graph": [
+          { "@type": "WebApplication", name: `${s.name}, Suvidha`, alternateName: s.hi, url: `${site}/${slug}`, description: s.about, applicationCategory: "UtilitiesApplication", operatingSystem: "Any", inLanguage: "hi-Latn", isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "INR" } },
+          { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Suvidha", item: `${site}/` }, { "@type": "ListItem", position: 2, name: s.name, item: `${site}/${slug}` }] },
+        ] })} />
         <p className="crumbs"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>{group.title}</span><span aria-hidden="true">/</span><b>{s.name}</b></p>
         <header className={`banner tone-${s.tone}`}>
           <div>
@@ -50,6 +52,9 @@ export function ServicePage({ slug, children }: { slug: string; children: ReactN
         </header>
         <div className={beside.includes(slug) ? "tool beside" : "tool"}><Suspense fallback={<p className="loading">Khul raha hai</p>}>{children}</Suspense></div>
         {s.source && <p className="source">Jaankari ka source: <a href={s.source.url} rel="noopener" target="_blank">{s.source.name}</a></p>}
+        <section className="asks" aria-label="Aksar pooche jaane wale sawaal">
+          {help[slug].asks.map(([q, a]) => <div key={q}><h2>{q}</h2><p>{a}</p></div>)}
+        </section>
         <nav className="next" aria-label={group.title}>
           <h2>{group.title} ki aur services</h2>
           <Links slugs={group.slugs.filter((x) => x !== slug)} here={slug} />

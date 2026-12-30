@@ -8,6 +8,19 @@ const Coach = ({ x }: { x: number }) => (
   </g>
 );
 
+/** Five coaches, 912 wide and 46 high. */
+export const Train = () => (
+  <>
+    <Coach x={0} /><Coach x={181} /><Coach x={362} /><Coach x={543} />
+    <g transform="translate(724 0)">
+      <path d="M0 5a5 5 0 0 1 5-5h112c38 0 62 20 74 38 4 6-1 8-8 8H5a5 5 0 0 1-5-5z" fill="#fff" />
+      <path d="M0 27h181c4 4 8 8 10 11 4 6-1 8-8 8H5a5 5 0 0 1-5-5z" fill="#2a36a5" />
+      <path d="M118 7c22 1 38 8 50 17h-42a8 8 0 0 1-8-8z" className="lamp" />
+      <path d="M12 9h20v13H12zM42 9h20v13H42zM72 9h20v13H72z" className="lamp" />
+    </g>
+  </>
+);
+
 export function Scene() {
   return (
     <svg className="scene" viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -39,15 +52,7 @@ export function Scene() {
         {/* gateway */}
         <path d="M1060 460V262h-8v-16h12v-14h132v14h12v16h-8v198h-34V340c0-24-14-38-36-38s-36 14-36 38v120z" />
       </g>
-      <g className="train">
-        <Coach x={0} /><Coach x={181} /><Coach x={362} /><Coach x={543} />
-        <g transform="translate(724 0)">
-          <path d="M0 5a5 5 0 0 1 5-5h112c38 0 62 20 74 38 4 6-1 8-8 8H5a5 5 0 0 1-5-5z" fill="#fff" />
-          <path d="M0 27h181c4 4 8 8 10 11 4 6-1 8-8 8H5a5 5 0 0 1-5-5z" fill="#2a36a5" />
-          <path d="M118 7c22 1 38 8 50 17h-42a8 8 0 0 1-8-8z" className="lamp" />
-          <path d="M12 9h20v13H12zM42 9h20v13H42zM72 9h20v13H72z" className="lamp" />
-        </g>
-      </g>
+      <g className="train"><Train /></g>
       <path className="front" d="M0 340h1600v12H0z" />
       <rect y="350" width="1600" height="110" fill="url(#arch)" />
     </svg>

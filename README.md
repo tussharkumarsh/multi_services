@@ -53,6 +53,12 @@ http://localhost:3000 kholiye. Train status ke liye `.env.example` ko `.env.loca
 
 Vercel Analytics (`components/visits.tsx`). Address ke `?` ke baad ka hissa, yaani logon ki search, bheja nahi jaata. Ginti Vercel dashboard ke Analytics page par dikhti hai.
 
+## SEO
+
+- Har service ka Google title aur do sawaal-jawab `lib/help.ts` mein hain. Nayi service jodne par wahan bhi entry daliye.
+- `lib/site.ts` title, description, canonical address aur share card banata hai. Sitemap, robots aur manifest `app/` mein hain.
+- Share ki photo `public/og` mein hai. Naam, rang ya chitra badalne par `node scripts/og.mjs` se dobara banaiye.
+
 ## Fonts
 
 `app/fonts` mein Anek Latin aur Anek Devanagari (SIL Open Font License) ki chhoti copies hain, taaki page jaldi khule. Devanagari file mein sirf service ke naamon ke akshar hain. Naya Hindi naam jodne par use [Google Fonts ki original file](https://github.com/google/fonts/tree/main/ofl/anekdevanagari) se dobara banaiye:
