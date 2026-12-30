@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { sample } from "@/lib/train-sample";
 
 // Runs on the server so the RailRadar key never reaches the browser.
 // CDN caching keeps repeat searches from using up the monthly quota.
@@ -7,6 +8,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ numb
   const live = req.nextUrl.searchParams.get("view") === "live";
   if (!/^\d{5}$/.test(number)) return Response.json({ error: "BAD_NUMBER" }, { status: 400 });
   const key = process.env.RAILRADAR_API_KEY;
+  if (!key && process.env.VERCEL_ENV !== "production") return Response.json(sample(live));
   if (!key) return Response.json({ error: "NO_KEY" }, { status: 503 });
   try {
     const res = await fetch(`https://api.railradar.in/v1/trains/${number}${live ? "/live" : ""}?haltsOnly=true`, {

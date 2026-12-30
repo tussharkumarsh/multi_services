@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-http://localhost:3000 kholiye. Train status ke liye `.env.example` ko `.env.local` naam se copy karke RailRadar key daliye. Baaki services bina key ke chalti hain.
+http://localhost:3000 kholiye. Train status ke liye `.env.example` ko `.env.local` naam se copy karke RailRadar key daliye. Key na ho to train page ek saved namoona dikhata hai (live website par nahi). Baaki services bina key ke chalti hain.
 
 ## Services aur unke sources
 
