@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(site),
   applicationName: "Suvidha",
   title: { default: "Suvidha", template: "%s | Suvidha" },
+  // Proves to Google Search Console who owns the site. Removing it ends access.
+  verification: { google: "pvMQ9ywdm_i3iqRrPI-FQEY0os5_0EFI30cfdySwUnU" },
   // Figures such as PIN codes and prices are not phone numbers.
   formatDetection: { telephone: false },
 };
