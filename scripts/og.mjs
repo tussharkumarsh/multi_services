@@ -15,7 +15,7 @@ const css = `
   .card > .art { position: absolute; right: 60px; top: 150px; width: 460px; }
   .card .rail { position: absolute; inset: auto 0 0; height: 96px; margin: 0; }
   .card .rangoli { position: absolute; width: 760px; right: -170px; top: 315px; } .card .rangoli .art { width: 270px; }
-  .card.home h1 { font-size: 78px; } .card.home .what { max-width: 520px; }`;
+  .card.home h1 { font-size: 82px; max-width: 560px; } .card.home .what { max-width: 520px; }`;
 await page.goto(base);
 const slugs = await page.$$eval("#services .tile", (all) => all.map((a) => a.getAttribute("href").slice(1)));
 for (const slug of ["home", ...slugs]) {
