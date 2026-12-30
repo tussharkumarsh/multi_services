@@ -382,6 +382,7 @@ footer { margin-top: 2.5rem; }
 .foot li a { display: inline-block; padding: .22rem 0; text-decoration: none; }
 .foot li a:hover { text-decoration: underline; color: var(--brand); }
 .fine { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem 2.4rem; align-items: center; border-top: 1px solid #8fcdac; padding-top: 1rem; font-size: .9rem; }
+.fine p:first-child { font-size: .75rem; line-height: 1.45; }
 .fine p + p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.2rem; }
 .fine .motion { display: none; }
 
