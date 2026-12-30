@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
+import { AllServices } from "@/components/menu";
 import { MotionToggle } from "@/components/motion";
 import { skyScript } from "@/components/scene";
+import { SmartSearch } from "@/components/smart-search";
 import "./globals.css";
 
 // Trimmed copies keep the page light; README says how to rebuild them.
@@ -25,14 +27,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script dangerouslySetInnerHTML={{ __html: skyScript }} />
         <a className="skip" href="#content">Seedhe content par jaiye</a>
-        <div className="bar">
+        <header className="bar">
           <Link href="/" className="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V15a12 12 0 0 1 24 0v13h-6V16a6 6 0 0 0-12 0v12z" /><circle cx="16" cy="24" r="4" /></svg>Suvidha <span lang="hi">सुविधा</span></Link>
-          <span className="tools"><MotionToggle /><Link href="/#services">Sabhi services</Link></span>
-        </div>
+          <SmartSearch />
+          <AllServices />
+          <MotionToggle />
+        </header>
         <div id="content">{children}</div>
         <footer>
           <p>Suvidha ek independent website hai. Ye Indian Railways, India Post, RBI ya kisi sarkari vibhag ki website nahi hai. Zaroori kaam se pehle jaankari official source par confirm kijiye.</p>
           <p>Aapki search ka jawab sidhe data dene wali service se aata hai, isliye aapki search us service tak jaati hai. Suvidha use save nahi karta.</p>
+          <MotionToggle />
         </footer>
       </body>
     </html>

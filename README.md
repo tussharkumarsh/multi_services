@@ -43,6 +43,12 @@ http://localhost:3000 kholiye. Train status ke liye `.env.example` ko `.env.loca
 3. `app/<slug>/page.tsx` banaiye, kisi purane page ki tarah.
 4. Home ke search box se kholna ho to `lib/detect.ts` mein rule daliye.
 
+## Page ka dhaancha
+
+- Har page ke upar search aur "Sabhi services" menu hai (`components/smart-search.tsx`, `components/menu.tsx`).
+- Home: `desk.tsx` (turant kaam), `today.tsx` (aaj ka mausam, score, sona, dollar, pyaaz, chhutti) aur `board.tsx` (saari services, chhaantne ke button ke saath). Aaj wale board par SportScore, MET Norway aur Mandi Price API ka naam rehna zaroori hai.
+- Service page: `service-page.tsx`. Jin tools ka jawab fields ke bagal mein dikhana ho, unka slug `beside` list mein daliye.
+
 ## Fonts
 
 `app/fonts` mein Anek Latin aur Anek Devanagari (SIL Open Font License) ki chhoti copies hain, taaki page jaldi khule. Devanagari file mein sirf service ke naamon ke akshar hain. Naya Hindi naam jodne par use [Google Fonts ki original file](https://github.com/google/fonts/tree/main/ofl/anekdevanagari) se dobara banaiye:

@@ -1,34 +1,24 @@
+import { Board } from "@/components/board";
+import { Desk } from "@/components/desk";
 import { RestOffscreen } from "@/components/motion";
 import { Scene } from "@/components/scene";
-import { SmartSearch } from "@/components/smart-search";
-import { Tile } from "@/components/tile";
+import { Today } from "@/components/today";
 import { liveFigures } from "@/lib/live";
-import { groups, services } from "@/lib/services";
 
 export default async function Home() {
   const live = await liveFigures();
-  if (!process.env.RAILRADAR_API_KEY) live["train-status"] = "Jald aa raha hai";
   return (
-    <main>
+    <main className="home">
       <RestOffscreen />
-      <section className="hero">
-        <Scene />
-        <div className="hero-in">
-          <h1><span>Roz ke sawaal,</span> <span>turant jawab.</span></h1>
-          <p>Train, live score, mandi bhav, mausam aur baaki {services.length - 4} services. Free, bina login.</p>
-          <SmartSearch />
-        </div>
-      </section>
-      <div id="services" className="groups">
-        {groups.map((g) => (
-          <section key={g.title}>
-            <h2>{g.title}</h2>
-            <ul className="tiles">
-              {g.slugs.map((x, i) => <Tile key={x} slug={x} live={live[x]} wide={i === 0 && g.slugs.length === 3} />)}
-            </ul>
-          </section>
-        ))}
+      <div className="top">
+        <section className="hero">
+          <Scene />
+          <h1>Aaj kya kaam hai?</h1>
+          <Desk />
+        </section>
+        <Today {...live} />
       </div>
+      <Board />
     </main>
   );
 }

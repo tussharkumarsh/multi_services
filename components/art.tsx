@@ -255,8 +255,9 @@ const art: Record<string, ReactNode> = {
   ),
 };
 
+export const Icon = ({ slug }: { slug: string }) => <svg className="art" viewBox="0 0 240 160" aria-hidden="true">{art[slug]}</svg>;
+
+/** The drawing that flies from the home board to the service page. Only one per service on a page. */
 export const Art = ({ slug }: { slug: string }) => (
-  <ViewTransition name={`art-${slug}`} share="morph" default="none">
-    <svg className="art" viewBox="0 0 240 160" aria-hidden="true">{art[slug]}</svg>
-  </ViewTransition>
+  <ViewTransition name={`art-${slug}`} share="morph" default="none"><Icon slug={slug} /></ViewTransition>
 );

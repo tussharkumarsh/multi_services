@@ -224,7 +224,7 @@ export const getService = (slug: string) => {
   return s;
 };
 
-/** Home page order. The first service of a group gets the wide tile. */
+/** Home page order. */
 export const groups = [
   { title: "Safar aur jagah", slugs: ["train-status", "ev-charging", "pin-code"] },
   { title: "Khel aur manoranjan", slugs: ["live-score", "quiz", "radio"] },

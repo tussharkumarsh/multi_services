@@ -1,34 +1,22 @@
 "use client";
 import { useEffect } from "react";
-import { dateText, getJson, timeText } from "@/lib/api";
+import { dateText, timeText } from "@/lib/api";
+import { getMatches, waiting, type Innings, type Match } from "@/lib/score";
 import { useLookup, useParam } from "@/lib/use-lookup";
 import { Choices, Status } from "../ui";
 
-type Innings = { runs: number; wickets: number; overs: string };
-type Match = {
-  home: string; away: string; home_score: string | null; away_score: string | null; home_score_text?: string | null; away_score_text?: string | null;
-  home_innings?: Innings[]; away_innings?: Innings[]; home_shootout_score?: number | null; away_shootout_score?: number | null;
-  status: string; live_minute: number | string | null; time: string; competition: string; competition_popular: boolean; country: string; url: string;
-  result_text?: string;
-};
 type Sport = "cricket" | "football" | "tennis";
-const order = ["live", "interrupted", "upcoming", "finished"];
 const said: Record<string, string> = {
   live: "Live", interrupted: "Ruka hua", finished: "Khatam", postponed: "Taal diya gaya", cancelled: "Radd", abandoned: "Radd",
 };
-const place = (m: Match) => (order.includes(m.status) ? order.indexOf(m.status) : 9);
-const fame = (m: Match) => (/\bindia\b/i.test(`${m.home} ${m.away}`) ? 0 : m.competition_popular ? 1 : m.country === "India" ? 2 : 3);
-
 async function load(sport: string, signal: AbortSignal) {
-  const r = await getJson<{ matches: Match[]; updated?: string }>(`https://sportscore.com/api/widget/matches/?sport=${sport}&limit=50`, signal);
+  const matches = await getMatches(sport, signal);
   const groups = new Map<string, Match[]>();
-  for (const m of r.matches.toSorted((a, b) => place(a) - place(b) || fame(a) - fame(b) || a.time.localeCompare(b.time)))
+  for (const m of matches)
     groups.set(m.competition, [...(groups.get(m.competition) ?? []), m]);
-  return { groups: [...groups], live: r.matches.filter((m) => m.status === "live").length, at: new Date().toISOString() };
+  return { groups: [...groups], live: matches.filter((m) => m.status === "live").length, at: new Date().toISOString() };
 }
 
-/** A side that has not batted yet is sent as 0/0 after 0 overs. */
-const waiting = (list?: Innings[]) => list?.length === 1 && !list[0].runs && !list[0].wickets && !+list[0].overs;
 const overs = (list?: Innings[]) => (list?.length && !waiting(list) ? `${list.at(-1)!.overs} over` : "");
 
 export function ScoreTool() {

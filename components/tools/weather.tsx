@@ -1,35 +1,17 @@
 "use client";
 import { getJson, timeText, UserError } from "@/lib/api";
+import { forecast, look, symbol, temp, type Step } from "@/lib/sky";
 import { useLookup, useParam } from "@/lib/use-lookup";
 import { Facts, SearchForm, Status } from "../ui";
 
 type Place = { lat: string; lon: string; display_name: string; name: string };
-type Next = { summary: { symbol_code: string }; details?: { precipitation_amount?: number } };
-type Step = {
-  time: string;
-  data: {
-    instant: { details: { air_temperature: number; relative_humidity: number; wind_speed: number } };
-    next_1_hours?: Next; next_6_hours?: Next; next_12_hours?: Next;
-  };
-};
-
-const sky: [RegExp, string, string][] = [
-  [/thunder/, "⛈️", "Aandhi-toofan"], [/sleet/, "🌨️", "Ole ya barfili baarish"], [/snow/, "❄️", "Barfbaari"],
-  [/heavyrain/, "🌧️", "Tez baarish"], [/rain/, "🌦️", "Baarish"], [/fog/, "🌫️", "Kohra"],
-  [/partlycloudy/, "⛅", "Halke baadal"], [/cloudy/, "☁️", "Baadal"], [/fair/, "🌤️", "Zyadatar saaf"], [/clearsky/, "☀️", "Saaf aasmaan"],
-];
-const look = (code = "") => sky.find(([re]) => re.test(code)) ?? [/./, "", ""];
-const symbol = (s: Step) => (s.data.next_1_hours ?? s.data.next_6_hours ?? s.data.next_12_hours)?.summary.symbol_code;
-const temp = (s: Step) => s.data.instant.details.air_temperature;
 const dayOf = (iso: string) => new Date(iso).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 
 async function load(q: string, signal: AbortSignal) {
   const [place] = await getJson<Place[]>(
     `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=jsonv2&countrycodes=in&limit=1`, signal);
   if (!place) throw new UserError(`"${q}" naam ki jagah Bharat mein nahi mili. Spelling check kijiye ya paas ka sheher likhiye.`);
-  const f = await getJson<{ properties: { timeseries: Step[] } }>(
-    `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${(+place.lat).toFixed(3)}&lon=${(+place.lon).toFixed(3)}`, signal);
-  const steps = f.properties.timeseries;
+  const steps = await forecast(+place.lat, +place.lon, signal);
   const days = new Map<string, Step[]>();
   for (const s of steps) days.set(dayOf(s.time), [...(days.get(dayOf(s.time)) ?? []), s]);
   const daily = [...days].filter(([, v]) => v.length >= 4).slice(0, 8).map(([day, v]) => {
