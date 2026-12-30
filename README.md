@@ -49,6 +49,10 @@ http://localhost:3000 kholiye. Train status ke liye `.env.example` ko `.env.loca
 - Home: `desk.tsx` (turant kaam), `today.tsx` (aaj ka mausam, score, sona, dollar, pyaaz, chhutti) aur `board.tsx` (saari services, chhaantne ke button ke saath). Aaj wale board par SportScore, MET Norway aur Mandi Price API ka naam rehna zaroori hai.
 - Service page: `service-page.tsx`. Jin tools ka jawab fields ke bagal mein dikhana ho, unka slug `beside` list mein daliye.
 
+## Visitor ginti
+
+Vercel Analytics (`components/visits.tsx`). Address ke `?` ke baad ka hissa, yaani logon ki search, bheja nahi jaata. Ginti Vercel dashboard ke Analytics page par dikhti hai.
+
 ## Fonts
 
 `app/fonts` mein Anek Latin aur Anek Devanagari (SIL Open Font License) ki chhoti copies hain, taaki page jaldi khule. Devanagari file mein sirf service ke naamon ke akshar hain. Naya Hindi naam jodne par use [Google Fonts ki original file](https://github.com/google/fonts/tree/main/ofl/anekdevanagari) se dobara banaiye:

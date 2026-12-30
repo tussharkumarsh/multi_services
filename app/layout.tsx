@@ -5,6 +5,7 @@ import { AllServices } from "@/components/menu";
 import { MotionToggle } from "@/components/motion";
 import { skyScript } from "@/components/scene";
 import { SmartSearch } from "@/components/smart-search";
+import { Visits } from "@/components/visits";
 import "./globals.css";
 
 // Trimmed copies keep the page light; README says how to rebuild them.
@@ -36,9 +37,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div id="content">{children}</div>
         <footer>
           <p>Suvidha ek independent website hai. Ye Indian Railways, India Post, RBI ya kisi sarkari vibhag ki website nahi hai. Zaroori kaam se pehle jaankari official source par confirm kijiye.</p>
-          <p>Aapki search ka jawab sidhe data dene wali service se aata hai, isliye aapki search us service tak jaati hai. Suvidha use save nahi karta.</p>
+          <p>Aapki search ka jawab sidhe data dene wali service se aata hai, isliye aapki search us service tak jaati hai. Suvidha use save nahi karta. Kitne log kaunsa page kholte hain, ye Vercel Analytics bina cookie ke ginta hai.</p>
           <MotionToggle />
         </footer>
+        <Visits />
       </body>
     </html>
   );
