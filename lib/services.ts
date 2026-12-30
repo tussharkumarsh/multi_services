@@ -1,7 +1,7 @@
 export type Service = {
   slug: string;
   /** Colour family of its tile and page banner; see the .tone-* rules. */
-  tone: "indigo" | "marigold" | "teal" | "rani" | "sky";
+  tone: "lilac" | "marigold" | "leaf" | "coral" | "sky";
   hi: string;
   name: string;
   /** One line on the home board: what you type and what you get. */
@@ -15,7 +15,7 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "train-status",
-    tone: "indigo",
+    tone: "lilac",
     hi: "ट्रेन",
     name: "Train status",
     what: "Train number se live status aur time table",
@@ -33,7 +33,7 @@ export const services: Service[] = [
   },
   {
     slug: "ifsc-code",
-    tone: "indigo",
+    tone: "lilac",
     hi: "बैंक शाखा",
     name: "IFSC code",
     what: "Bank branch ka pata, MICR, NEFT aur UPI",
@@ -51,7 +51,7 @@ export const services: Service[] = [
   },
   {
     slug: "currency",
-    tone: "teal",
+    tone: "leaf",
     hi: "मुद्रा",
     name: "Currency converter",
     what: "Dollar, dirham, euro se rupaye",
@@ -69,7 +69,7 @@ export const services: Service[] = [
   },
   {
     slug: "holidays",
-    tone: "rani",
+    tone: "lilac",
     hi: "छुट्टियां",
     name: "Public holidays",
     what: "Kendra aur rajya sarkar ki chhuttiyan",
@@ -78,7 +78,7 @@ export const services: Service[] = [
   },
   {
     slug: "translate",
-    tone: "rani",
+    tone: "coral",
     hi: "अनुवाद",
     name: "Translate",
     what: "English aur Bharatiya bhashaon ke beech",
@@ -96,7 +96,7 @@ export const services: Service[] = [
   },
   {
     slug: "wikipedia",
-    tone: "indigo",
+    tone: "lilac",
     hi: "जानकारी",
     name: "Wikipedia search",
     what: "Kisi bhi vishay par, Hindi ya English mein",
@@ -114,7 +114,7 @@ export const services: Service[] = [
   },
   {
     slug: "earthquakes",
-    tone: "teal",
+    tone: "leaf",
     hi: "भूकंप",
     name: "Earthquakes",
     what: "Bharat aur aas-paas ke taaza bhukamp",
@@ -132,7 +132,7 @@ export const services: Service[] = [
   },
   {
     slug: "ev-charging",
-    tone: "teal",
+    tone: "leaf",
     hi: "ईवी चार्जिंग",
     name: "EV charging",
     what: "Aas-paas ke charging station",
@@ -141,7 +141,7 @@ export const services: Service[] = [
   },
   {
     slug: "mandi-bhav",
-    tone: "marigold",
+    tone: "leaf",
     hi: "मंडी भाव",
     name: "Mandi bhav",
     what: "Sabzi, phal aur anaaj ka mandi ka daam",
@@ -150,7 +150,7 @@ export const services: Service[] = [
   },
   {
     slug: "msp",
-    tone: "teal",
+    tone: "marigold",
     hi: "समर्थन मूल्य",
     name: "MSP",
     what: "Fasal ka sarkari daam, saal dar saal",
@@ -159,7 +159,7 @@ export const services: Service[] = [
   },
   {
     slug: "live-score",
-    tone: "teal",
+    tone: "leaf",
     hi: "लाइव स्कोर",
     name: "Live score",
     what: "Cricket, football aur tennis ke match",
@@ -168,7 +168,7 @@ export const services: Service[] = [
   },
   {
     slug: "quiz",
-    tone: "rani",
+    tone: "coral",
     hi: "क्विज़",
     name: "Quiz",
     what: "10 sawaal, apna score dekhiye",
@@ -185,7 +185,7 @@ export const services: Service[] = [
   },
   {
     slug: "photo-resize",
-    tone: "rani",
+    tone: "coral",
     hi: "फोटो",
     name: "Photo resize",
     what: "Sarkari form ke liye photo aur sign, sahi KB mein",
@@ -209,7 +209,7 @@ export const services: Service[] = [
   },
   {
     slug: "restaurants",
-    tone: "marigold",
+    tone: "coral",
     hi: "खाना",
     name: "Restaurants",
     what: "Aas-paas ke restaurant, dhabe aur cafe",

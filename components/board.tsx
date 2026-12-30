@@ -5,6 +5,9 @@ import { getService, groups } from "@/lib/services";
 import { Art } from "./art";
 import { Choices } from "./ui";
 
+// Two wide tiles make the rows come out even at every width: 25, 24 or 24 places.
+const wide: Record<string, string> = { "train-status": "wide", "mandi-bhav": "wide-xl" };
+
 /** All services at once, with buttons that narrow them to one kind of work. */
 export function Board() {
   const [group, setGroup] = useState("");
@@ -31,10 +34,10 @@ export function Board() {
           const s = getService(slug);
           return (
             <ViewTransition key={slug}>
-              <li style={{ "--i": i } as React.CSSProperties}>
+              <li className={group ? undefined : wide[slug]} style={{ "--i": i } as React.CSSProperties}>
                 <Link href={`/${slug}`} className={`tile tone-${s.tone}`}>
                   <span className="pic"><Art slug={slug} /></span>
-                  <span className="words"><b>{s.name}</b><span className="hi" lang="hi">{s.hi}</span>{group && <span className="what">{s.what}</span>}</span>
+                  <span className="words"><b>{s.name}</b><span className="hi" lang="hi">{s.hi}</span><span className="what">{s.what}</span></span>
                 </Link>
               </li>
             </ViewTransition>

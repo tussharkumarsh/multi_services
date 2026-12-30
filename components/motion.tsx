@@ -7,7 +7,7 @@ export function RestOffscreen() {
     const io = new IntersectionObserver((seen) => {
       for (const e of seen) e.target.toggleAttribute("data-rest", !e.isIntersecting);
     });
-    document.querySelectorAll(".scene, .rail, .art").forEach((el) => io.observe(el));
+    document.querySelectorAll(".rangoli, .rail, .art").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
   return null;

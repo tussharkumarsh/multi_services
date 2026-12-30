@@ -1,18 +1,19 @@
 import Link from "next/link";
 import { getService, groups, services } from "@/lib/services";
 import { MotionToggle } from "./motion";
-import { Train } from "./scene";
 
 export function Footer() {
   return (
     <footer>
-      {/* The home page's viaduct carries on along the top edge. */}
-      <svg className="rail" viewBox="0 0 1600 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      {/* The home page's rangoli carries on as a border. */}
+      <svg className="rail" viewBox="0 0 1600 64" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
-          <pattern id="rail" width="60" height="48" patternUnits="userSpaceOnUse" y="48"><path d="M0 0h60v48H51V32a21 21 0 0 0-42 0v16H0z" /></pattern>
+          <pattern id="border" width="80" height="64" patternUnits="userSpaceOnUse">
+            <path d="M0 64a40 40 0 0 1 80 0z" className="b1" /><path d="M14 64a26 26 0 0 1 52 0z" className="b2" /><path d="M27 64a13 13 0 0 1 26 0z" className="b3" />
+            <circle cx="40" cy="12" r="5" className="b2" /><circle cx="0" cy="34" r="5" className="b3" /><circle cx="80" cy="34" r="5" className="b3" />
+          </pattern>
         </defs>
-        <g className="express"><g transform="scale(.8)"><Train /></g></g>
-        <rect y="42" width="1600" height="7" /><rect y="48" width="1600" height="48" fill="url(#rail)" />
+        <rect className="border" x="-80" width="1760" height="64" fill="url(#border)" />
       </svg>
       <div className="foot">
         <div className="foot-in">

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { Footer } from "@/components/footer";
 import { AllServices } from "@/components/menu";
 import { MotionToggle } from "@/components/motion";
-import { skyScript } from "@/components/scene";
 import { SmartSearch } from "@/components/smart-search";
 import { Visits } from "@/components/visits";
 import { site } from "@/lib/site";
@@ -24,13 +23,15 @@ export const metadata: Metadata = {
   // Figures such as PIN codes and prices are not phone numbers.
   formatDetection: { telephone: false },
 };
+// Runs before the first paint, so stopped animations never start for a moment.
+const motionScript = `try{if(localStorage.getItem("motion")==="off")document.documentElement.dataset.motion="off"}catch(e){}`;
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="hi-Latn" className={`${latin.variable} ${deva.variable}`} data-sky="day" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="hi-Latn" className={`${latin.variable} ${deva.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body id="top">
-        <script dangerouslySetInnerHTML={{ __html: skyScript }} />
+        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
         <a className="skip" href="#content">Seedhe content par jaiye</a>
         <header className="bar">
           <Link href="/" className="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V15a12 12 0 0 1 24 0v13h-6V16a6 6 0 0 0-12 0v12z" /><circle cx="16" cy="24" r="4" /></svg>Suvidha <span lang="hi">सुविधा</span></Link>

@@ -10,7 +10,7 @@ export default function About() {
   return (
     <main className="service page">
       <RestOffscreen />
-      <header className="banner tone-indigo"><div><h1>Suvidha ke baare mein</h1><p>Roz ke chhote kaamon ke liye alag-alag website dhoondhne ki zaroorat na pade, isliye {services.length} services ek jagah hain.</p></div></header>
+      <header className="banner tone-lilac"><div><h1>Suvidha ke baare mein</h1><p>Roz ke chhote kaamon ke liye alag-alag website dhoondhne ki zaroorat na pade, isliye {services.length} services ek jagah hain.</p></div></header>
       <div className="tool prose">
         <h2>Suvidha kya hai</h2>
         <p>Suvidha ek free website hai jisme train status, mausam, mandi bhav, PIN code, bank IFSC, EMI calculator, photo aur PDF ke tool jaise kaam bina login ke ho jaate hain. Ye ek independent website hai, kisi sarkari vibhag, bank ya Indian Railways ki nahi.</p>
