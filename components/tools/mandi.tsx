@@ -1,12 +1,13 @@
 "use client";
 import { useState } from "react";
 import { dateText, getJson, rupees, UserError } from "@/lib/api";
-import { cropLabel, crops } from "@/lib/crops";
+import { cropLabel, crops, mandiStates } from "@/lib/crops";
+import { usePlace } from "@/lib/place";
 import { useLookup, useParam } from "@/lib/use-lookup";
 import { Status } from "../ui";
 
 type Row = { market: string; district: string; variety: string; date: string; min: number; max: number; modal: number };
-const states = ["Maharashtra", "Uttar Pradesh", "Punjab", "Madhya Pradesh", "Karnataka"];
+const states = Object.values(mandiStates);
 const wait = "Mandi ke daam la rahe hain. Pehli baar mein ek minute tak lag sakta hai";
 
 const loadList = (state: string, signal: AbortSignal) =>
@@ -22,7 +23,10 @@ async function loadPrices(q: string, signal: AbortSignal) {
 const middle = (n: number[]) => n.toSorted((a, b) => a - b)[Math.floor(n.length / 2)];
 
 export function MandiTool() {
-  const [state, setState] = useParam("state", "Maharashtra");
+  const [chosen, setState] = useParam("state");
+  const { place, ready } = usePlace();
+  const own = place ? mandiStates[place.state] : undefined;
+  const state = chosen || (ready ? (own ?? "Maharashtra") : "");
   const [wanted, setWanted] = useParam("q", "Onion");
   const [find, setFind] = useState("");
   const list = useLookup(loadList, state);
@@ -33,7 +37,10 @@ export function MandiTool() {
   const newest = data?.rows[0].date;
   const today = data?.rows.filter((r) => r.date === newest) ?? [];
   const mid = today.length ? middle(today.map((r) => r.modal)) : 0;
-  const rows = data?.rows.filter((r) => `${r.market} ${r.district}`.toLowerCase().includes(find.trim().toLowerCase())) ?? [];
+  // The visitor's own district comes first.
+  const near = (r: Row) => state === own && Boolean(place?.district) && r.district.toLowerCase() === place!.district.toLowerCase();
+  const nearby = data?.rows.some(near);
+  const rows = data?.rows.filter((r) => `${r.market} ${r.district}`.toLowerCase().includes(find.trim().toLowerCase())).toSorted((a, b) => +near(b) - +near(a)) ?? [];
   return (
     <>
       <div className="fields">
@@ -46,6 +53,7 @@ export function MandiTool() {
           <optgroup label="Baaki sab">{list.data?.filter((c) => !common.includes(c)).map((c) => <option key={c}>{c}</option>)}</optgroup>
         </select></label>
       </div>
+      {!chosen && place?.stateName && !own && <p className="hint">{place.stateName} ki mandiyon ka data abhi nahi milta, isliye Maharashtra ke daam dikha rahe hain. Upar se doosra rajya chun sakte hain.</p>}
       <Status loading={list.loading || loading} error={list.error ?? error} retry={list.error ? list.retry : retry} what={wait} />
       {data && newest && (
         <section className="result">
@@ -55,6 +63,7 @@ export function MandiTool() {
           {data.rows.length > 10 && (
             <div className="fields filter"><label>Apni mandi ya zila dhoondhiye<input value={find} onChange={(e) => setFind(e.target.value)} autoComplete="off" /></label></div>
           )}
+          {nearby && <p className="hint">Aapke zile {place!.district} ki mandiyan sabse upar hain.</p>}
           {rows.length === 0 && <p>Is naam ki mandi list mein nahi hai.</p>}
           {rows.length > 0 && (
             <div className="scroll">

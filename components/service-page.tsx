@@ -4,9 +4,13 @@ import { help } from "@/lib/help";
 import { getService, groups } from "@/lib/services";
 import { facts, pageMeta, site } from "@/lib/site";
 import { Art, Icon } from "./art";
+import { AskPlace } from "./locate";
 import { RestOffscreen } from "./motion";
 
 export const serviceMeta = (slug: string) => pageMeta(`/${slug}`, help[slug].title, getService(slug).about, slug);
+
+/** Tools that start from the visitor's place. */
+const local = ["weather", "restaurants", "ev-charging", "mandi-bhav", "holidays", "land-area", "earthquakes"];
 
 /** Short forms whose answer sits beside the fields on wide screens. */
 const beside = ["calculator", "land-area", "currency", "gold-silver-rate", "qr-code", "photo-resize", "msp"];
@@ -50,6 +54,7 @@ export function ServicePage({ slug, children }: { slug: string; children: ReactN
           </div>
           <Art slug={slug} />
         </header>
+        {local.includes(slug) && <AskPlace />}
         <div className={beside.includes(slug) ? "tool beside" : "tool"}><Suspense fallback={<p className="loading">Khul raha hai</p>}>{children}</Suspense></div>
         {s.source && <p className="source">Jaankari ka source: <a href={s.source.url} rel="noopener" target="_blank">{s.source.name}</a></p>}
         <section className="asks" aria-label="Aksar pooche jaane wale sawaal">

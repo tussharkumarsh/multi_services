@@ -25,3 +25,6 @@ export const cropLabel = (name: string) => {
   const c = crops.find((x) => x.name === name);
   return c && !name.startsWith(c.label) ? `${c.label} (${name})` : name;
 };
+
+/** The only states the mandi source covers. */
+export const mandiStates: Record<string, string> = { MH: "Maharashtra", UP: "Uttar Pradesh", PB: "Punjab", MP: "Madhya Pradesh", KA: "Karnataka" };

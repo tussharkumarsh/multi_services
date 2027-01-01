@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
 import { Footer } from "@/components/footer";
+import { PlaceButton } from "@/components/locate";
 import { AllServices } from "@/components/menu";
 import { MotionToggle } from "@/components/motion";
 import { SmartSearch } from "@/components/smart-search";
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="bar">
           <Link href="/" className="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V15a12 12 0 0 1 24 0v13h-6V16a6 6 0 0 0-12 0v12z" /><circle cx="16" cy="24" r="4" /></svg>Suvidha <span lang="hi">सुविधा</span></Link>
           <SmartSearch />
+          <PlaceButton />
           <AllServices />
           <MotionToggle />
         </header>

@@ -19,8 +19,9 @@ export default function About() {
           <li>Account nahi banana padta, aur naam, phone ya email nahi maanga jaata.</li>
           <li>Aapki search ka jawab data dene wali service se aata hai, isliye search us service tak jaati hai. Suvidha use save nahi karta.</li>
           <li>Photo resize, PDF tools aur QR code ka kaam aapke phone ya computer mein hi hota hai. Aapki file kahin bheji nahi jaati.</li>
-          <li>Mere paas dhoondhiye dabane par hi location li jaati hai. Wo sirf paas ki jagah dhoondhne ke liye us service ko jaati hai.</li>
-          <li>Home page par chuna hua sheher aur animation ki pasand aapke browser mein hi rehti hai.</li>
+          <li>Location tabhi li jaati hai jab aap allow karte hain. Uske baad site kholne par wo apne aap taaza hoti hai, aur browser ki settings se kabhi bhi band ho sakti hai.</li>
+          <li>Aapki jagah ka naam OpenStreetMap se, mausam MET Norway se, aur paas ke restaurant ya charging station unki service se aate hain, isliye location un tak jaati hai. Suvidha ke server par wo save nahi hoti.</li>
+          <li>Aapki location ya chuna hua sheher aur animation ki pasand aapke browser mein hi rehti hai.</li>
           <li>Kitne log kaunsa page kholte hain, ye Vercel Analytics bina cookie ke ginta hai. Usme aapki search nahi jaati.</li>
         </ul>
         <h2 id="source">Jaankari kahan se aati hai</h2>

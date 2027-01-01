@@ -1,6 +1,6 @@
 "use client";
-import { useState } from "react";
 import { findPlace, getJson, UserError } from "@/lib/api";
+import { usePlace } from "@/lib/place";
 import { useLookup, useParam } from "@/lib/use-lookup";
 import { LocateButton } from "../locate";
 import { SearchForm, Status } from "../ui";
@@ -28,15 +28,19 @@ async function load(q: string, signal: AbortSignal) {
 }
 
 export function RestaurantsTool() {
-  const [q, setQ] = useParam("q", "New Delhi");
+  const [q, setQ] = useParam("q");
   const [food, setFood] = useParam("khana");
-  // The visitor's own position is kept out of the address bar.
-  const [here, setHere] = useState("");
-  const { data, error, loading, retry } = useLookup(load, `${food.replaceAll("|", " ")}|${here || q}`);
+  const { place, ready } = usePlace();
+  // A search in the address comes first, then the visitor's own place, which is kept out of the address bar.
+  const mine = q ? null : place;
+  const here = mine?.own;
+  const shown = q || (ready ? (mine?.name ?? "New Delhi") : "");
+  const where = mine ? `${here ? "@" : "~"}${mine.lat},${mine.lon}` : shown;
+  const { data, error, loading, retry } = useLookup(load, where && `${food.replaceAll("|", " ")}|${where}`);
   return (
     <>
-      <SearchForm label="Sheher, ilaaka ya PIN code" placeholder="Indore" value={q} button="Restaurant dhoondhiye" onSearch={(v) => { setHere(""); setQ(v); }} />
-      <LocateButton onFound={setHere} />
+      <SearchForm label="Sheher, ilaaka ya PIN code" placeholder="Indore" value={shown} button="Restaurant dhoondhiye" onSearch={setQ} />
+      <LocateButton />
       <form className="fields filter" key={food} onSubmit={(e) => { e.preventDefault(); setFood(String(new FormData(e.currentTarget).get("khana") ?? "").trim()); }}>
         <label>Kya khana hai? (zaroori nahi)<input name="khana" list="khana-list" defaultValue={food} maxLength={40} autoComplete="off" placeholder="Biryani" /></label>
         <datalist id="khana-list">{foods.map((f) => <option key={f} value={f} />)}</datalist>
@@ -45,7 +49,7 @@ export function RestaurantsTool() {
       <Status loading={loading} error={error} retry={retry} what="Restaurant dhoondh rahe hain" />
       {data && (
         <section className="result">
-          <p className="headline">{here ? "Aapke paas" : `${q} ke paas`}{food && `, ${food}`}</p>
+          <p className="headline">{here ? "Aapke paas" : `${shown} ke paas`}{food && `, ${food}`}</p>
           <ul className="places">
             {data.map((r) => (
               <li key={r.id}>

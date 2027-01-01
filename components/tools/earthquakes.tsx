@@ -1,5 +1,6 @@
 "use client";
 import { dateText, getJson, timeText } from "@/lib/api";
+import { kmBetween, usePlace } from "@/lib/place";
 import { useLookup } from "@/lib/use-lookup";
 import { Status } from "../ui";
 
@@ -14,6 +15,7 @@ const level = (m: number) => (m >= 6 ? "strong" : m >= 5 ? "mid" : "light");
 
 export function EarthquakesTool() {
   const { data, error, loading, retry } = useLookup(load, "in");
+  const { place } = usePlace();
   return (
     <>
       <Status loading={loading} error={error} retry={retry} />
@@ -23,7 +25,7 @@ export function EarthquakesTool() {
           <p className="headline">30 din mein {data.length} bhukamp, 3.5 ya usse bade</p>
           <div className="scroll">
             <table>
-              <thead><tr><th>Magnitude</th><th>Jagah</th><th>Samay (IST)</th><th className="num">Gehrai</th></tr></thead>
+              <thead><tr><th>Magnitude</th><th>Jagah</th><th>Samay (IST)</th>{place && <th className="num">{place.own ? "Aapse" : `${place.name} se`} door</th>}<th className="num">Gehrai</th></tr></thead>
               <tbody>
                 {data.map((f) => {
                   const iso = new Date(f.properties.time).toISOString();
@@ -32,6 +34,7 @@ export function EarthquakesTool() {
                       <td><span className={`mag ${level(f.properties.mag)}`}>{f.properties.mag.toFixed(1)}</span></td>
                       <th scope="row"><a href={f.properties.url} target="_blank" rel="noopener">{f.properties.place ?? "Jagah darj nahi"}</a></th>
                       <td>{dateText(iso, { day: "numeric", month: "short" })}, {timeText(iso)}</td>
+                      {place && <td className="num">{Math.round(kmBetween(place.lat, place.lon, f.geometry.coordinates[1], f.geometry.coordinates[0])).toLocaleString("en-IN")} km</td>}
                       <td className="num">{Math.round(f.geometry.coordinates[2])} km</td>
                     </tr>
                   );

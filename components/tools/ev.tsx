@@ -1,6 +1,6 @@
 "use client";
-import { useState } from "react";
 import { findPlace, getJson, UserError } from "@/lib/api";
+import { usePlace } from "@/lib/place";
 import { useLookup, useParam } from "@/lib/use-lookup";
 import { LocateButton } from "../locate";
 import { Choices, SearchForm, Status } from "../ui";
@@ -32,21 +32,25 @@ const readable = (t: string) => t.replace(/[\x20-\x7e]/g, "").length < t.length 
 const tidy = (s: Station) => !readable(s.address) ? s.city : s.address.replace(/,?\s*,\s*City=.*$/i, "").replace(/\s+/g, " ").replace(/[\s,]+$/, "");
 
 export function EvTool() {
-  const [q, setQ] = useParam("q", "New Delhi");
+  const [q, setQ] = useParam("q");
   const [vehicle, setVehicle] = useParam("gaadi", "car");
-  // The visitor's own position is kept out of the address bar.
-  const [here, setHere] = useState("");
+  const { place, ready } = usePlace();
+  // A search in the address comes first, then the visitor's own place, which is kept out of the address bar.
+  const mine = q ? null : place;
+  const here = mine?.own;
+  const shown = q || (ready ? (mine?.name ?? "New Delhi") : "");
+  const where = mine ? `${here ? "@" : "~"}${mine.lat},${mine.lon}` : shown;
   const kind: Vehicle = vehicle === "two_three_wheeler" ? vehicle : "car";
-  const { data, error, loading, retry } = useLookup(load, `${kind}|${here || q}`);
+  const { data, error, loading, retry } = useLookup(load, where && `${kind}|${where}`);
   return (
     <>
       <Choices<Vehicle> label="Kaunsi gaadi" value={kind} onChange={setVehicle} options={[["car", "Car"], ["two_three_wheeler", "Scooter, e-rickshaw"]]} />
-      <SearchForm label="Sheher, ilaaka ya PIN code" placeholder="Indore" value={q} button="Station dhoondhiye" onSearch={(v) => { setHere(""); setQ(v); }} />
-      <LocateButton onFound={setHere} />
+      <SearchForm label="Sheher, ilaaka ya PIN code" placeholder="Indore" value={shown} button="Station dhoondhiye" onSearch={setQ} />
+      <LocateButton />
       <Status loading={loading} error={error} retry={retry} what="Charging station dhoondh rahe hain" />
       {data && (
         <section className="result">
-          <p className="headline">{here ? "Aapke" : q} {here ? "paas" : "ke paas"} {data.km} km mein {data.total} station</p>
+          <p className="headline">{here ? "Aapke" : shown} {here ? "paas" : "ke paas"} {data.km} km mein {data.total} station</p>
           <ul className="places">
             {data.list.map((s) => (
               <li key={s.id}>

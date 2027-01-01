@@ -49,6 +49,14 @@ http://localhost:3000 kholiye. Train status ke liye `.env.example` ko `.env.loca
 - Home: `desk.tsx` (turant kaam), `today.tsx` (aaj ka mausam, score, sona, dollar, pyaaz, chhutti) aur `board.tsx` (saari services, chhaantne ke button ke saath). Aaj wale board par SportScore, MET Norway aur Mandi Price API ka naam rehna zaroori hai.
 - Service page: `service-page.tsx`. Jin tools ka jawab fields ke bagal mein dikhana ho, unka slug `beside` list mein daliye.
 
+## Visitor ki jagah
+
+`lib/place.ts` poori site ki ek jagah sambhalta hai: header ka button, permission wala card aur "Mere paas dhoondhiye" sab isi ko badalte hain. Jagah sirf browser ke localStorage mein rehti hai.
+
+- Browser ka permission popup sirf button dabane par khulta hai. Permission mil chuki ho to har visit par location apne aap taaza hoti hai; khud likha sheher nahi badalta.
+- Kram: address bar ki khoj, phir visitor ki jagah, phir default (New Delhi, Maharashtra, Kendra sarkar).
+- Naye tool mein `usePlace()` lijiye, slug ko `service-page.tsx` ki `local` list mein daliye, aur jagah address bar mein ho to `lib/place.ts` ke `params` mein bhi.
+
 ## Visitor ginti
 
 Vercel Analytics (`components/visits.tsx`). Address ke `?` ke baad ka hissa, yaani logon ki search, bheja nahi jaata. Ginti Vercel dashboard ke Analytics page par dikhti hai.

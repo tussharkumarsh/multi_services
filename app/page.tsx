@@ -1,5 +1,6 @@
 import { Board } from "@/components/board";
 import { Desk } from "@/components/desk";
+import { AskPlace } from "@/components/locate";
 import { RestOffscreen } from "@/components/motion";
 import { Today } from "@/components/today";
 import { liveFigures } from "@/lib/live";
@@ -16,6 +17,7 @@ export default async function Home() {
       <RestOffscreen />
       <script type="application/ld+json" dangerouslySetInnerHTML={facts({ "@type": "WebSite", name: "Suvidha", alternateName: "सुविधा", url: `${site}/`, description: about, inLanguage: "hi-Latn" })} />
       <Desk />
+      <AskPlace />
       <Today {...live} />
       <Board />
     </main>

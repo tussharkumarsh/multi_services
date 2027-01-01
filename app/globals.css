@@ -43,10 +43,19 @@ a { color: var(--brand); text-underline-offset: .18em; }
 .m-off, [data-motion="off"] .m-on { display: none; }
 [data-motion="off"] .m-off { display: inline; }
 .all { display: flex; align-items: center; gap: .5rem; font-weight: 600; padding: 0 .9rem; border-radius: 10px; color: var(--brand); }
-.all:hover { background: #dff1ea; }
+.all:hover, .here:hover { background: #dff1ea; }
+.here { display: flex; align-items: center; gap: .35rem; min-width: 0; max-width: 11rem; min-height: 2.75rem; padding: 0 .7rem; font: inherit; font-size: .95rem; font-weight: 600; color: var(--brand); background: none; border: 0; border-radius: 10px; cursor: pointer; }
+.here svg { flex: none; width: 1.05rem; fill: currentcolor; }
+.here span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .all svg { width: 1.05rem; fill: currentcolor; }
 [popover] { inset: 4rem 0 auto; margin: 0 auto; width: min(66rem, 100% - 2rem); max-height: calc(100dvh - 5rem); overflow-y: auto; border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem 1.6rem; color: inherit; background: var(--sheet); box-shadow: 0 30px 60px -24px #0d3b3366; }
 [popover]:popover-open { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 1.2rem 1.6rem; }
+.place[popover] { width: min(26rem, 100% - 2rem); }
+.place[popover]:popover-open { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+.place .locate { margin: .3rem 0; }
+.place form > span { display: flex; gap: .5rem; margin-top: .3rem; }
+.place .hint { margin-top: .4rem; }
+.place .hint:empty { display: none; }
 [popover]::backdrop { background: #10302b33; }
 [popover] h2 { font-size: .95rem; font-weight: 600; color: var(--soft); margin-bottom: .2rem; }
 [popover] a { display: block; padding: .4rem .6rem; margin: 0 -.6rem; border-radius: 8px; color: inherit; font-weight: 600; text-decoration: none; }
@@ -91,6 +100,11 @@ textarea { resize: vertical; }
 .tries { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; min-height: 2.4rem; margin-top: .3rem; }
 .tries button { font: inherit; font-weight: 600; color: var(--art-c); background: none; border: 0; padding: .35rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
 
+.ask-place { margin: 1rem 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.4rem; padding: 1rem 1.4rem; border-radius: 20px; background: #dff1ea; }
+.ask-place > div { flex: 1 1 20rem; }
+.ask-place h2 { font-size: 1.15rem; font-weight: 700; }
+.ask-place .acts { display: flex; flex-wrap: wrap; gap: .6rem; }
+.later { font: inherit; min-height: 2.75rem; padding: 0 .5rem; color: var(--soft); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
 .today { margin-top: 1rem; background: var(--sheet); border-radius: 24px; padding: 1rem 1.4rem .8rem; box-shadow: var(--lift); display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
 .today h2, .board h2 { font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
 .today h2 small { font-size: 1rem; font-weight: 400; color: var(--soft); margin-left: .4rem; }
@@ -108,9 +122,6 @@ textarea { resize: vertical; }
 .today .wait { width: 5.5rem; height: 1.1rem; margin: .2rem 0; border-radius: 6px; background: linear-gradient(90deg, #e1ede9 35%, #f4faf8 50%, #e1ede9 65%) 0 0 / 300% 100%; }
 .today li:has(.edit) .name { padding-right: 3.4rem; }
 .edit { position: absolute; right: .3rem; top: .15rem; font: inherit; font-size: .875rem; color: var(--brand); background: var(--sheet); border: 0; border-radius: 6px; padding: .35rem .4rem; cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
-.city { padding: 0 .8rem; display: grid; align-content: center; height: 100%; gap: .2rem; font-size: .875rem; }
-.city > span { display: flex; gap: .3rem; }
-.city input, .city .btn { min-height: 2.3rem; padding: .2rem .6rem; min-width: 0; }
 .credit { font-size: .8rem; color: var(--soft); }
 .credit a { color: inherit; }
 
@@ -419,7 +430,9 @@ footer { margin-top: 2.5rem; }
 }
 @media (max-width: 40rem) {
   .bar { position: static; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding-bottom: .6rem; z-index: 4; }
-  .smart { order: 3; flex-basis: 100%; max-width: none; }
+  .smart { order: 3; flex: 1 1 55%; max-width: none; }
+  .bar .here { order: 4; max-width: 7.5rem; padding: 0 .2rem; }
+  .bar { gap: 0 .6rem; }
   html { font-size: 104%; scroll-padding-top: 1rem; }
   .search-row { flex-direction: column; }
   .hero { padding: 1rem 1rem .5rem; border-radius: 22px; margin-top: .8rem; }
