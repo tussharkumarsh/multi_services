@@ -32,6 +32,9 @@ http://localhost:3000 kholiye. Train status ke liye `.env.example` ko `.env.loca
 | `/ev-charging` | EV Charging Stations API (BEE), Nominatim | List 26 October 2025 tak ki. BEE ka credit page par zaroori hai |
 | `/quiz` | Open Trivia Database | CC BY-SA. Ek IP se 5 second mein ek request |
 | `/restaurants` | IndiaRestros, Nominatim | Unke menu, rating aur photo aksar Zomato, Google jaisi sites se aate hain, isliye hum unhe nahi dikhate, sirf link dete hain |
+| `/nearby` | OpenStreetMap Overpass, Nominatim | Credit page par zaroori hai. Muft server hai, isliye browser se seedha aur kam se kam requests |
+| `/mutual-fund` | MFapi.in | Khoj aur NAV dono `/api/fund` ke through, kyunki unka CORS header kabhi-kabhi nahi aata. NAV CDN par 3 ghante cache |
+| `/panchang` | `@ishubhamx/panchangam-js` (MIT) | Koi API nahi, hisaab browser mein. Library sirf isi page par khulti hai |
 | `/calculator`, `/land-area` | Koi API nahi | Bigha ke naap `components/tools/land.tsx` mein |
 | `/photo-resize`, `/pdf-tools` | Koi API nahi | File browser mein hi rehti hai. PDF ke liye `@cantoo/pdf-lib` |
 | `/qr-code` | Browser mein hi banta hai | Koi API nahi |

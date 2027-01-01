@@ -88,6 +88,18 @@ export const help: Record<string, { title: string; asks: [string, string][] }> =
     ["1 acre mein kitne bigha hote hain?", "Ye rajya par nirbhar hai. Himachal mein 5 bigha ka 1 acre hota hai, jabki poorvi Uttar Pradesh mein 1 acre lagbhag 1.6 bigha ka."],
     ["1 acre mein kitne gaj aur kanal hote hain?", "1 acre mein 4,840 gaj, 43,560 square feet ya 8 kanal hote hain. 1 kanal mein 20 marla hote hain."],
   ] },
+  panchang: { title: "Aaj ka panchang: tithi, nakshatra, rahu kaal aur shubh muhurat", asks: [
+    ["Rahu kaal kya hota hai?", "Din ka lagbhag dedh ghante ka hissa jisme naya shubh kaam shuru karna theek nahi maana jaata. Ye suryoday aur suryast se nikalta hai, isliye har din aur har sheher mein alag hota hai."],
+    ["Do panchang mein tithi ka samay alag kyun hota hai?", "Sheher aur ginti ke tareeke se thoda fark aata hai. Tyohaar ka din bhi kabhi-kabhi alag maana jaata hai, isliye apne pandit ya mandir se pakka kar lijiye."],
+  ] },
+  "mutual-fund": { title: "Mutual fund NAV aaj ka: 1, 3 aur 5 saal ka return dekhiye", asks: [
+    ["NAV kya hota hai?", "Fund ki ek unit ka daam. Ye din mein ek baar, bazaar band hone ke baad tay hota hai, isliye aaj ka NAV aksar raat ko ya agle din aata hai."],
+    ["Direct aur Regular plan mein kya fark hai?", "Direct plan seedha company se liya jaata hai aur uska kharcha kam hota hai. Regular plan agent ke zariye hota hai aur uska commission fund ke kharche mein juda hota hai."],
+  ] },
+  nearby: { title: "Mere paas hospital, medical store, ATM, petrol pump: near me", asks: [
+    ["Apne sabse paas ka hospital kaise dekhein?", "Hospital chuniye, Mere paas dhoondhiye dabaiye aur location allow kijiye. Sabse paas wala upar dikhega. Emergency mein pehle 112 ya 108 par call kijiye."],
+    ["Koi jagah list mein kyun nahi hai?", "Jaankari OpenStreetMap se aati hai, jise log milkar banate hain. Jo jagah wahan darj nahi hai wo yahan nahi dikhegi."],
+  ] },
   restaurants: { title: "Restaurant near me: aas-paas ke dhabe, cafe, phone aur timing", asks: [
     ["Menu aur daam kahan dikhenge?", "Jin restaurant ka menu maujood hai, unke saath Menu aur daam ka link hota hai. Wo IndiaRestros ki website par khulta hai."],
     ["Kya timing hamesha sahi hoti hai?", "Zaroori nahi. Tyohaar ya chhutti par timing badal jaati hai, isliye jaane se pehle phone kar lijiye."],

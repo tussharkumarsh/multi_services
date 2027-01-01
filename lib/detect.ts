@@ -1,13 +1,22 @@
 import { crops } from "./crops";
 import { currencies } from "./currencies";
 
-export type Match = { slug: string; q: string; label: string };
+/** `also` is an extra part of the address, such as the kind of place wanted. */
+export type Match = { slug: string; q: string; label: string; also?: string };
 
 const go = (slug: string, q: string, label: string): Match => ({ slug, q, label });
 
 const mspSlug: Record<string, string> = {
   Wheat: "wheat", Maize: "maize", Mustard: "rapeseed-mustard", Soyabean: "soyabean-yellow", Cotton: "cotton-medium-staple",
 };
+
+const near: [RegExp, string, string][] = [
+  [/\b(hospitals?|aspatal)\b|अस्पताल/, "hospital", "hospital"],
+  [/\b(medical( stores?)?|pharmacy|chemist|dawa(i|khana)?)\b|दवा/, "medical", "medical store"],
+  [/\batms?\b|एटीएम/, "atm", "ATM"],
+  [/\b(petrol( pumps?)?|diesel|cng)\b|पेट्रोल/, "petrol", "petrol pump"],
+  [/\b(police( stations?)?|thana)\b|पुलिस|थाना/, "police", "police station"],
+];
 
 /** Works out which service the visitor wants from whatever they typed. Best guess first. */
 export function detect(input: string): Match[] {
@@ -40,6 +49,17 @@ export function detect(input: string): Match[] {
   if (has(/\b(football|tennis)\b/)) return [go("live-score", "", "Live score dekhiye")];
   const crop = crops.find((c) => c.words.some((w) => lower.split(" ").includes(w)));
   if (has(/\bmsp\b|samarthan mul|समर्थन/)) return [go("msp", (crop && mspSlug[crop.name]) ?? "", "Faslon ka MSP dekhiye")];
+  if (has(/\b(panchang(am)?|tithi|nakshatra|rahu ?ka+l|muhu?rat|choghadiya|ekadashi)\b|पंचांग|तिथि|राहु/)) return [go("panchang", "", "Panchang dekhiye")];
+  const fund = /\b(mutual|funds?|nav)\b|म्यूचुअल/gi;
+  if (fund.test(lower)) {
+    const name = strip(fund);
+    return [go("mutual-fund", name, name ? `${name} fund ka NAV dekhiye` : "Mutual fund ka NAV dekhiye")];
+  }
+  const kind = near.find(([re]) => has(re));
+  if (kind && !has(/\b(rate|price|daam|bhaa?v)\b/)) {
+    const place = strip(new RegExp(`${kind[0].source}|\\b(near(est| me| by)?|mere|paas|aas|sbi|hdfc|icici|pnb|axis|mein|me)\\b|-`, "gi"));
+    return [{ ...go("nearby", place, `${place ? `${place} ke` : "Apne paas ke"} ${kind[2]} dekhiye`), also: `kya=${kind[1]}` }];
+  }
   if (has(/\bpdf\b/)) return [go("pdf-tools", "", "PDF jodiye ya alag kijiye")];
   if (has(/\b(photo|resize|signature|passport size)\b|\d\s*kb\b|फोटो/)) return [go("photo-resize", "", "Photo ka size badliye")];
   if (has(/\b(emi|loan)\b|लोन/)) return [go("calculator", "emi", "Loan ki EMI nikaaliye")];
@@ -85,4 +105,7 @@ export function detect(input: string): Match[] {
   return out;
 }
 
-export const matchHref = (m: Match) => `/${m.slug}${m.q ? `?q=${encodeURIComponent(m.q)}` : ""}`;
+export const matchHref = (m: Match) => {
+  const query = [m.q && `q=${encodeURIComponent(m.q)}`, m.also].filter(Boolean).join("&");
+  return `/${m.slug}${query && `?${query}`}`;
+};

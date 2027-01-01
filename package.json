@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",
+    "@ishubhamx/panchangam-js": "^4.0.1",
     "@vercel/analytics": "^2.0.1",
     "next": "16.5.3",
     "qrcode": "^1.5.4",

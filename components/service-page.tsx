@@ -10,7 +10,7 @@ import { RestOffscreen } from "./motion";
 export const serviceMeta = (slug: string) => pageMeta(`/${slug}`, help[slug].title, getService(slug).about, slug);
 
 /** Tools that start from the visitor's place. */
-const local = ["weather", "restaurants", "ev-charging", "mandi-bhav", "holidays", "land-area", "earthquakes"];
+const local = ["weather", "restaurants", "ev-charging", "mandi-bhav", "holidays", "land-area", "earthquakes", "nearby", "panchang"];
 
 /** Short forms whose answer sits beside the fields on wide screens. */
 const beside = ["calculator", "land-area", "currency", "gold-silver-rate", "qr-code", "photo-resize", "msp"];

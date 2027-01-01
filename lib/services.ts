@@ -216,6 +216,33 @@ export const services: Service[] = [
     about: "Kisi bhi sheher ya ilaake ke restaurant, dhabe aur cafe dhoondhiye: pata, phone, timing aur menu ka link.",
     source: { name: "IndiaRestros, © OpenStreetMap contributors", url: "https://indiarestros.com/sources" },
   },
+  {
+    slug: "panchang",
+    tone: "marigold",
+    hi: "पंचांग",
+    name: "Panchang",
+    what: "Aaj ki tithi, nakshatra, rahu kaal aur tyohaar",
+    about: "Apne sheher ke hisaab se aaj ya kisi bhi din ki tithi, nakshatra, rahu kaal, shubh muhurat, suryoday aur tyohaar dekhiye.",
+    source: { name: "panchangam-js, hisaab aapke browser mein", url: "https://github.com/ishubhamx/panchangam-js" },
+  },
+  {
+    slug: "mutual-fund",
+    tone: "leaf",
+    hi: "म्यूचुअल फंड",
+    name: "Mutual fund NAV",
+    what: "Fund ka taaza NAV aur 1, 3, 5 saal ki kamai",
+    about: "Kisi bhi mutual fund ka taaza NAV dekhiye. Pichhle din se badlaav aur 1, 3, 5 saal ki saalana kamai bhi.",
+    source: { name: "MFapi.in", url: "https://www.mfapi.in/" },
+  },
+  {
+    slug: "nearby",
+    tone: "coral",
+    hi: "मेरे पास",
+    name: "Mere paas",
+    what: "Hospital, medical store, ATM, petrol pump",
+    about: "Apne aas-paas ke hospital, medical store, ATM, petrol pump aur police station dhoondhiye, doori aur raste ke saath.",
+    source: { name: "© OpenStreetMap contributors", url: "https://www.openstreetmap.org/copyright" },
+  },
 ];
 
 export const getService = (slug: string) => {
@@ -226,11 +253,11 @@ export const getService = (slug: string) => {
 
 /** Home page order. */
 export const groups = [
-  { title: "Safar aur jagah", slugs: ["train-status", "ev-charging", "pin-code"] },
+  { title: "Safar aur jagah", slugs: ["train-status", "nearby", "ev-charging", "pin-code"] },
   { title: "Khel aur manoranjan", slugs: ["live-score", "quiz", "radio"] },
   { title: "Photo aur PDF", slugs: ["photo-resize", "pdf-tools", "qr-code"] },
   { title: "Kheti aur zameen", slugs: ["mandi-bhav", "msp", "land-area"] },
-  { title: "Paisa aur bank", slugs: ["gold-silver-rate", "calculator", "currency", "ifsc-code"] },
+  { title: "Paisa aur bank", slugs: ["gold-silver-rate", "calculator", "mutual-fund", "currency", "ifsc-code"] },
   { title: "Bhasha aur jaankari", slugs: ["translate", "wikipedia", "dictionary"] },
-  { title: "Har din", slugs: ["weather", "restaurants", "holidays", "earthquakes"] },
+  { title: "Har din", slugs: ["weather", "panchang", "restaurants", "holidays", "earthquakes"] },
 ];

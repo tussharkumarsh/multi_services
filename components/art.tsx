@@ -245,6 +245,38 @@ const art: Record<string, ReactNode> = {
       <g className="a-hop"><path d="M116 98V34" stroke={c} strokeWidth="6" strokeLinecap="round" /><path d="M118 32l38 13-38 14z" fill={b} /></g>
     </>
   ),
+  panchang: (
+    <>
+      <rect x="44" y="24" width="122" height="124" rx="14" fill={w} />
+      <path d="M58 24h94a14 14 0 0 1 14 14v18H44V38a14 14 0 0 1 14-14z" fill={c} />
+      <path d="M74 12v24M136 12v24" stroke={b} strokeWidth="9" strokeLinecap="round" />
+      <path className="a-beat" d="M116 72a32 32 0 1 0 14 50 27 27 0 0 1-14-50z" fill={c} />
+      <path className="a-spin" d="M186 52v12M186 120v12M146 92h12M214 92h12M158 64l8 8M206 112l8 8M214 64l-8 8M166 112l-8 8" stroke={b} strokeWidth="7" strokeLinecap="round" />
+      <circle cx="186" cy="92" r="20" fill={b} />
+    </>
+  ),
+  "mutual-fund": (
+    <>
+      <path d="M24 108h30v42H24zM70 86h30v64H70zM116 62h30v88h-30z" fill={w} />
+      <path d="M162 92h30v58h-30z" fill={a} />
+      <path d="M14 150h200" stroke={c} strokeWidth="7" strokeLinecap="round" />
+      <path className="a-pulse" pathLength="100" d="M26 80l46-26 30 12 54-46" fill="none" stroke={c} strokeWidth="8" strokeLinejoin="round" strokeLinecap="round" />
+      <g className="a-flip"><circle cx="188" cy="48" r="36" fill={b} /><path d="M175 33h26M175 43h26M179 33c18 0 18 20 0 20h-4l21 17" fill="none" stroke={c} strokeWidth="6" strokeLinejoin="round" strokeLinecap="round" /></g>
+    </>
+  ),
+  nearby: (
+    <>
+      <ellipse cx="120" cy="132" rx="96" ry="22" fill={w} />
+      <ellipse className="a-beat" cx="120" cy="132" rx="58" ry="13" fill={a} />
+      <path d="M26 74h44v56H26zM170 62h44v68h-44z" fill={a} />
+      <path d="M36 86h8v10h-8zM52 86h8v10h-8zM36 106h8v10h-8zM52 106h8v10h-8zM180 74h8v10h-8zM196 74h8v10h-8zM180 94h8v10h-8zM196 94h8v10h-8z" fill={w} />
+      <g className="a-hop">
+        <path d="M120 130C88 96 78 78 78 56a42 42 0 0 1 84 0c0 22-10 40-42 74z" fill={c} />
+        <circle cx="120" cy="56" r="28" fill={w} />
+        <path d="M120 40v32M104 56h32" stroke={b} strokeWidth="11" strokeLinecap="round" />
+      </g>
+    </>
+  ),
   restaurants: (
     <>
       <path className="a-steam" d="M92 34c-10-10 10-16 0-28M120 34c-10-10 10-16 0-28M148 34c-10-10 10-16 0-28" fill="none" stroke={b} strokeWidth="6" strokeLinecap="round" />

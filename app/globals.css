@@ -163,6 +163,10 @@ textarea { resize: vertical; }
 .wide b { font-size: 1.5rem; }
 .wide .pic { width: 11.5rem; height: 6.6rem; }
 .wide .what { max-width: 18rem; }
+@media (min-width: 62.01rem) {
+  .tiles:not(.few) .wide-l { grid-column: span 2; }
+  .wide-l b { font-size: 1.5rem; }
+}
 @media (min-width: 75.01rem) {
   .tiles:not(.few) .wide-xl { grid-column: span 2; }
   .tiles:not(.few) .wide-xl > .tile .words .what { display: block; max-width: 18rem; }
@@ -280,6 +284,10 @@ tr.here > * { background: #fff3cc; }
 .places li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .places .hint { margin: 0; }
 .filter { margin-top: 1rem; }
+.funds li { border-top: 1px solid var(--line); }
+.funds button { width: 100%; min-height: 2.75rem; padding: .6rem .2rem; font: inherit; font-weight: 600; text-align: left; color: var(--brand); background: none; border: 0; cursor: pointer; overflow-wrap: anywhere; }
+.funds button:hover { text-decoration: underline; text-underline-offset: .18em; }
+.fields .acts { gap: .6rem; }
 .bars { display: grid; gap: .45rem; font-variant-numeric: tabular-nums; }
 .bars li { display: grid; grid-template-columns: 4.5rem 1fr 5rem; gap: .8rem; align-items: center; }
 .bars i { height: 1.3rem; border-radius: 6px; background: var(--marigold); transform-origin: left; }
