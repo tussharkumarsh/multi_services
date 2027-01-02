@@ -50,6 +50,11 @@ export function detect(input: string): Match[] {
   const crop = crops.find((c) => c.words.some((w) => lower.split(" ").includes(w)));
   if (has(/\bmsp\b|samarthan mul|समर्थन/)) return [go("msp", (crop && mspSlug[crop.name]) ?? "", "Faslon ka MSP dekhiye")];
   if (has(/\b(panchang(am)?|tithi|nakshatra|rahu ?ka+l|muhu?rat|choghadiya|ekadashi)\b|पंचांग|तिथि|राहु/)) return [go("panchang", "", "Panchang dekhiye")];
+  const tax = /\b(hsn|sac)( codes?)?\b|एचएसएन/gi;
+  if (tax.test(lower)) {
+    const item = strip(tax);
+    return [go("hsn-code", item, item ? `${item} ka HSN code dekhiye` : "HSN code dekhiye")];
+  }
   const fund = /\b(mutual|funds?|nav)\b|म्यूचुअल/gi;
   if (fund.test(lower)) {
     const name = strip(fund);

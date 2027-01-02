@@ -243,6 +243,15 @@ export const services: Service[] = [
     about: "Apne aas-paas ke hospital, medical store, ATM, petrol pump aur police station dhoondhiye, doori aur raste ke saath.",
     source: { name: "© OpenStreetMap contributors", url: "https://www.openstreetmap.org/copyright" },
   },
+  {
+    slug: "hsn-code",
+    tone: "coral",
+    hi: "एचएसएन कोड",
+    name: "HSN code",
+    what: "GST bill ke liye HSN aur SAC code",
+    about: "Cheez ya service ke naam se GST ka HSN ya SAC code dhoondhiye. Code se uska matlab bhi dekhiye.",
+    source: { name: "India GST HSN & SAC API", url: "https://gst-hsn-sac-api.vercel.app/docs" },
+  },
 ];
 
 export const getService = (slug: string) => {
@@ -257,7 +266,7 @@ export const groups = [
   { title: "Khel aur manoranjan", slugs: ["live-score", "quiz", "radio"] },
   { title: "Photo aur PDF", slugs: ["photo-resize", "pdf-tools", "qr-code"] },
   { title: "Kheti aur zameen", slugs: ["mandi-bhav", "msp", "land-area"] },
-  { title: "Paisa aur bank", slugs: ["gold-silver-rate", "calculator", "mutual-fund", "currency", "ifsc-code"] },
+  { title: "Paisa aur bank", slugs: ["gold-silver-rate", "calculator", "hsn-code", "mutual-fund", "currency", "ifsc-code"] },
   { title: "Bhasha aur jaankari", slugs: ["translate", "wikipedia", "dictionary"] },
   { title: "Har din", slugs: ["weather", "panchang", "restaurants", "holidays", "earthquakes"] },
 ];

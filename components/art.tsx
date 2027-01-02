@@ -264,6 +264,18 @@ const art: Record<string, ReactNode> = {
       <g className="a-flip"><circle cx="188" cy="48" r="36" fill={b} /><path d="M175 33h26M175 43h26M179 33c18 0 18 20 0 20h-4l21 17" fill="none" stroke={c} strokeWidth="6" strokeLinejoin="round" strokeLinecap="round" /></g>
     </>
   ),
+  "hsn-code": (
+    <>
+      <g className="a-sway">
+        <path d="M40 74l46-50h112a12 12 0 0 1 12 12v76a12 12 0 0 1-12 12H86z" fill={w} />
+        <circle cx="76" cy="74" r="9" fill={c} />
+        <path d="M108 44v44M120 44v44M128 44v44M142 44v44M150 44v44M164 44v44M172 44v44M186 44v44" stroke={c} strokeWidth="5" />
+        <path d="M106 104h82" stroke={a} strokeWidth="8" strokeLinecap="round" />
+      </g>
+      <path d="M68 74C40 74 28 92 30 120" fill="none" stroke={c} strokeWidth="5" strokeLinecap="round" />
+      <g className="a-hop"><circle cx="184" cy="124" r="28" fill={b} /><path d="M173 135l22-22" stroke={c} strokeWidth="6" strokeLinecap="round" /><circle cx="174" cy="115" r="5" fill={c} /><circle cx="194" cy="133" r="5" fill={c} /></g>
+    </>
+  ),
   nearby: (
     <>
       <ellipse cx="120" cy="132" rx="96" ry="22" fill={w} />

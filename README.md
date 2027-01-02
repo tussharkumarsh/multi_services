@@ -34,6 +34,7 @@ http://localhost:3000 kholiye. Train status ke liye `.env.example` ko `.env.loca
 | `/restaurants` | IndiaRestros, Nominatim | Unke menu, rating aur photo aksar Zomato, Google jaisi sites se aate hain, isliye hum unhe nahi dikhate, sirf link dete hain |
 | `/nearby` | OpenStreetMap Overpass, Nominatim | Credit page par zaroori hai. Muft server hai, isliye browser se seedha aur kam se kam requests |
 | `/mutual-fund` | MFapi.in | Khoj aur NAV dono `/api/fund` ke through, kyunki unka CORS header kabhi-kabhi nahi aata. NAV CDN par 3 ghante cache |
+| `/hsn-code` | India GST HSN & SAC API | Ek IP se 15 minute mein 100 requests. 2022 ke baad ke kuchh code nahi hain, isliye aam cheezon ki apni list `lib/hsn.ts` mein hai |
 | `/panchang` | `@ishubhamx/panchangam-js` (MIT) | Koi API nahi, hisaab browser mein. Library sirf isi page par khulti hai |
 | `/calculator`, `/land-area` | Koi API nahi | Bigha ke naap `components/tools/land.tsx` mein |
 | `/photo-resize`, `/pdf-tools` | Koi API nahi | File browser mein hi rehti hai. PDF ke liye `@cantoo/pdf-lib` |

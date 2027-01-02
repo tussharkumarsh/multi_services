@@ -96,6 +96,10 @@ export const help: Record<string, { title: string; asks: [string, string][] }> =
     ["NAV kya hota hai?", "Fund ki ek unit ka daam. Ye din mein ek baar, bazaar band hone ke baad tay hota hai, isliye aaj ka NAV aksar raat ko ya agle din aata hai."],
     ["Direct aur Regular plan mein kya fark hai?", "Direct plan seedha company se liya jaata hai aur uska kharcha kam hota hai. Regular plan agent ke zariye hota hai aur uska commission fund ke kharche mein juda hota hai."],
   ] },
+  "hsn-code": { title: "HSN code list: GST bill ke liye HSN aur SAC code khojiye", asks: [
+    ["Bill par kitne ank ka HSN code likhna hota hai?", "Pichhle saal ka turnover ₹5 crore tak ho to 4 ank, usse zyada ho to 6 ank. Apne mamle mein CA se pakka kar lijiye."],
+    ["HSN aur SAC mein kya fark hai?", "HSN code maal ke liye hota hai, jaise sabun ya mobile. SAC code service ke liye hota hai, jaise restaurant ya courier, aur 99 se shuru hota hai."],
+  ] },
   nearby: { title: "Mere paas hospital, medical store, ATM, petrol pump: near me", asks: [
     ["Apne sabse paas ka hospital kaise dekhein?", "Hospital chuniye, Mere paas dhoondhiye dabaiye aur location allow kijiye. Sabse paas wala upar dikhega. Emergency mein pehle 112 ya 108 par call kijiye."],
     ["Koi jagah list mein kyun nahi hai?", "Jaankari OpenStreetMap se aati hai, jise log milkar banate hain. Jo jagah wahan darj nahi hai wo yahan nahi dikhegi."],

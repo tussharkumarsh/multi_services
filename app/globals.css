@@ -166,6 +166,8 @@ textarea { resize: vertical; }
 @media (min-width: 62.01rem) {
   .tiles:not(.few) .wide-l { grid-column: span 2; }
   .wide-l b { font-size: 1.5rem; }
+  .wide-l .pic { width: 11.5rem; height: 6.6rem; }
+  .tiles:not(.few) .wide-l > .tile .words .what { display: block; max-width: 18rem; }
 }
 @media (min-width: 75.01rem) {
   .tiles:not(.few) .wide-xl { grid-column: span 2; }
