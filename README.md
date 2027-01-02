@@ -36,6 +36,8 @@ http://localhost:3000 kholiye. Train status ke liye `.env.example` ko `.env.loca
 | `/mutual-fund` | MFapi.in | Khoj aur NAV dono `/api/fund` ke through, kyunki unka CORS header kabhi-kabhi nahi aata. NAV CDN par 3 ghante cache |
 | `/hsn-code` | India GST HSN & SAC API | Ek IP se 15 minute mein 100 requests. 2022 ke baad ke kuchh code nahi hain, isliye aam cheezon ki apni list `lib/hsn.ts` mein hai |
 | `/panchang` | `@ishubhamx/panchangam-js` (MIT) | Koi API nahi, hisaab browser mein. Library sirf isi page par khulti hai |
+| `/sunrise` | `astronomy-engine` (MIT), Nominatim | Hisaab browser mein. Suryoday ka niyam Panchang wale page jaisa hi hai |
+| `/on-this-day` | Wikipedia On this day feed (CC BY-SA) | `/api/history` ke through, kyunki feed 1 MB se badi hai. CDN par 1 din cache. Hindi mein ye feed khaali hai |
 | `/calculator`, `/land-area` | Koi API nahi | Bigha ke naap `components/tools/land.tsx` mein |
 | `/photo-resize`, `/pdf-tools` | Koi API nahi | File browser mein hi rehti hai. PDF ke liye `@cantoo/pdf-lib` |
 | `/qr-code` | Browser mein hi banta hai | Koi API nahi |

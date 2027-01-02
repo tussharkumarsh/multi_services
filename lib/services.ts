@@ -252,6 +252,24 @@ export const services: Service[] = [
     about: "Cheez ya service ke naam se GST ka HSN ya SAC code dhoondhiye. Code se uska matlab bhi dekhiye.",
     source: { name: "India GST HSN & SAC API", url: "https://gst-hsn-sac-api.vercel.app/docs" },
   },
+  {
+    slug: "sunrise",
+    tone: "lilac",
+    hi: "सूर्योदय",
+    name: "Suryoday, suryast",
+    what: "Sooraj nikalne aur doobne ka samay",
+    about: "Apne sheher mein sooraj nikalne aur doobne ka samay dekhiye. Kisi bhi tareekh ka, din ki lambai aur saat din ki list ke saath.",
+    source: { name: "Astronomy Engine, hisaab aapke browser mein", url: "https://github.com/cosinekitty/astronomy" },
+  },
+  {
+    slug: "on-this-day",
+    tone: "marigold",
+    hi: "आज का दिन",
+    name: "Aaj ka itihaas",
+    what: "Aaj ke din Bharat aur duniya mein kya hua tha",
+    about: "Aaj ke din itihaas mein kya hua tha, dekhiye. Bharat ki baatein pehle, phir duniya ki ghatnayein, janm aur nidhan. Jaankari English mein hai.",
+    source: { name: "Wikipedia, CC BY-SA 4.0", url: "https://en.wikipedia.org/wiki/Wikipedia:On_this_day/Today" },
+  },
 ];
 
 export const getService = (slug: string) => {
@@ -267,6 +285,6 @@ export const groups = [
   { title: "Photo aur PDF", slugs: ["photo-resize", "pdf-tools", "qr-code"] },
   { title: "Kheti aur zameen", slugs: ["mandi-bhav", "msp", "land-area"] },
   { title: "Paisa aur bank", slugs: ["gold-silver-rate", "calculator", "hsn-code", "mutual-fund", "currency", "ifsc-code"] },
-  { title: "Bhasha aur jaankari", slugs: ["translate", "wikipedia", "dictionary"] },
-  { title: "Har din", slugs: ["weather", "panchang", "restaurants", "holidays", "earthquakes"] },
+  { title: "Bhasha aur jaankari", slugs: ["translate", "wikipedia", "on-this-day", "dictionary"] },
+  { title: "Har din", slugs: ["weather", "panchang", "sunrise", "restaurants", "holidays", "earthquakes"] },
 ];

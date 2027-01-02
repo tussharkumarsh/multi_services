@@ -12,6 +12,7 @@
     "@cantoo/pdf-lib": "^2.11.1",
     "@ishubhamx/panchangam-js": "^4.0.1",
     "@vercel/analytics": "^2.0.1",
+    "astronomy-engine": "^2.1.19",
     "next": "16.5.3",
     "qrcode": "^1.5.4",
     "react": "19.3.1",

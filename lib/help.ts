@@ -92,6 +92,14 @@ export const help: Record<string, { title: string; asks: [string, string][] }> =
     ["Rahu kaal kya hota hai?", "Din ka lagbhag dedh ghante ka hissa jisme naya shubh kaam shuru karna theek nahi maana jaata. Ye suryoday aur suryast se nikalta hai, isliye har din aur har sheher mein alag hota hai."],
     ["Do panchang mein tithi ka samay alag kyun hota hai?", "Sheher aur ginti ke tareeke se thoda fark aata hai. Tyohaar ka din bhi kabhi-kabhi alag maana jaata hai, isliye apne pandit ya mandir se pakka kar lijiye."],
   ] },
+  sunrise: { title: "Aaj suryoday aur suryast ka samay: apne sheher ka sunrise, sunset", asks: [
+    ["Doosre sheher mein suryoday ka samay alag kyun hota hai?", "Dharti poorab ki taraf ghoomti hai, isliye poorab ke sheher mein sooraj pehle nikalta hai. Guwahati mein Ahmedabad se ek ghante se bhi zyada pehle subah hoti hai, jabki ghadi poore desh mein ek hi chalti hai."],
+    ["Saal ka sabse lamba aur sabse chhota din kab hota hai?", "Bharat mein sabse lamba din 21 June ke aas-paas aur sabse chhota din 22 December ke aas-paas hota hai."],
+  ] },
+  "on-this-day": { title: "Aaj ka itihaas: aaj ke din kya hua tha, janm aur nidhan", asks: [
+    ["Kya apne janmdin ki tareekh dekh sakte hain?", "Haan. Tareekh badal kar koi bhi din chuniye, phir Janm dabaiye. Us din paida hue mashhoor logon ki list dikhegi."],
+    ["Kya ye jaankari school project mein likh sakte hain?", "Haan, par pehle diye gaye link se poora page padh kar pakka kar lijiye. Wikipedia ko koi bhi badal sakta hai."],
+  ] },
   "mutual-fund": { title: "Mutual fund NAV aaj ka: 1, 3 aur 5 saal ka return dekhiye", asks: [
     ["NAV kya hota hai?", "Fund ki ek unit ka daam. Ye din mein ek baar, bazaar band hone ke baad tay hota hai, isliye aaj ka NAV aksar raat ko ya agle din aata hai."],
     ["Direct aur Regular plan mein kya fark hai?", "Direct plan seedha company se liya jaata hai aur uska kharcha kam hota hai. Regular plan agent ke zariye hota hai aur uska commission fund ke kharche mein juda hota hai."],

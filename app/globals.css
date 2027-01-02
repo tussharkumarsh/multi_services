@@ -163,20 +163,16 @@ textarea { resize: vertical; }
 .wide b { font-size: 1.5rem; }
 .wide .pic { width: 11.5rem; height: 6.6rem; }
 .wide .what { max-width: 18rem; }
-@media (min-width: 62.01rem) {
+@media (min-width: 62.01rem) and (max-width: 75rem) {
   .tiles:not(.few) .wide-l { grid-column: span 2; }
   .wide-l b { font-size: 1.5rem; }
   .wide-l .pic { width: 11.5rem; height: 6.6rem; }
   .tiles:not(.few) .wide-l > .tile .words .what { display: block; max-width: 18rem; }
 }
 @media (min-width: 75.01rem) {
-  .tiles:not(.few) .wide-xl { grid-column: span 2; }
-  .tiles:not(.few) .wide-xl > .tile .words .what { display: block; max-width: 18rem; }
-  .wide-xl b { font-size: 1.5rem; }
-  .wide-xl .pic { width: 9.4rem; height: 6.2rem; }
-  /* Wide tiles put the words beside the drawing. */
-  .tiles:not(.few) :is(.wide, .wide-xl) .tile { flex-direction: row-reverse; }
-  .tiles:not(.few) :is(.wide, .wide-xl) .pic { flex: none; }
+  /* The wide tile puts the words beside the drawing. */
+  .tiles:not(.few) .wide .tile { flex-direction: row-reverse; }
+  .tiles:not(.few) .wide .pic { flex: none; width: 9.4rem; height: 6.2rem; }
 }
 
 /* Service pages */
@@ -262,6 +258,16 @@ tr.here > * { background: #fff3cc; }
 .wiki img { width: 11rem; height: auto; border-radius: 12px; flex: none; }
 .wiki p + p { margin-top: .7rem; }
 .links a { display: inline-block; padding: .4rem 0; }
+.search + .fields { margin-top: 1rem; }
+.sun { display: flex; flex-wrap: wrap; gap: .4rem 2.6rem; }
+.sun .big small { display: block; }
+.past li { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr) auto; gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--line); }
+.past li > b { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.past li > b small { display: block; font-size: .85rem; font-weight: 400; color: var(--soft); }
+.past .hint { margin: 0; }
+.past img { width: 4.5rem; height: 4.5rem; border-radius: 12px; object-fit: cover; object-position: top; }
+.past .more { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+.past .more a { padding: .35rem 0; }
 .nowplaying { font-size: 1.2rem; font-weight: 600; margin-bottom: .8rem; }
 .stations { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); column-gap: 1.5rem; }
 .stations button { font: inherit; color: inherit; width: 100%; display: flex; align-items: center; gap: .8rem; text-align: left; padding: .5rem; min-height: 3.4rem; border: 0; border-top: 1px solid var(--line); background: none; cursor: pointer; overflow-wrap: anywhere; }
@@ -484,6 +490,8 @@ footer { margin-top: 2.5rem; }
   .fine a { padding: .4rem 0; }
   .banner { align-items: start; padding-block: .8rem; }
   .facts > div { grid-template-columns: 6.5rem 1fr; }
+  .past li { grid-template-columns: 4.4rem minmax(0, 1fr) auto; gap: .7rem; }
+  .past img { width: 3.4rem; height: 3.4rem; }
   .wiki { flex-direction: column; }
 }
 

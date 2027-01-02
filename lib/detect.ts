@@ -50,6 +50,13 @@ export function detect(input: string): Match[] {
   const crop = crops.find((c) => c.words.some((w) => lower.split(" ").includes(w)));
   if (has(/\bmsp\b|samarthan mul|समर्थन/)) return [go("msp", (crop && mspSlug[crop.name]) ?? "", "Faslon ka MSP dekhiye")];
   if (has(/\b(panchang(am)?|tithi|nakshatra|rahu ?ka+l|muhu?rat|choghadiya|ekadashi)\b|पंचांग|तिथि|राहु/)) return [go("panchang", "", "Panchang dekhiye")];
+  const sun = /\b(sur[yj]a?(o|u)?day|sur[yj]a?st|sun ?(rise|set))\b|सूर्योदय|सूर्यास्त/gi;
+  if (sun.test(lower)) {
+    const place = strip(new RegExp(`${sun.source}|\\b(aur|and|time|timing|samay|kab|hoga|mein|me|kal)\\b|[,?]`, "gi"));
+    return [go("sunrise", place, `${place ? `${place} mein` : "Aaj"} suryoday aur suryast dekhiye`)];
+  }
+  if (has(/\b(aaj|today).*(itihaa?s|history)\b|^(itihaa?s|history)$|\b(on this day|this day in history|aaj ke din)\b|^(आज का )?इतिहास$/)) return [go("on-this-day", "", "Aaj ka itihaas dekhiye")];
+  if (has(/\b(itihaa?s|history)\b|इतिहास/)) return [go("wikipedia", text, `Wikipedia par ${text}`)];
   const tax = /\b(hsn|sac)( codes?)?\b|एचएसएन/gi;
   if (tax.test(lower)) {
     const item = strip(tax);

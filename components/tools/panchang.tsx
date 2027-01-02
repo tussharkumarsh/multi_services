@@ -1,13 +1,9 @@
 "use client";
 import { dateText, timeText } from "@/lib/api";
 import { usePlace } from "@/lib/place";
-import { useLookup, useParam } from "@/lib/use-lookup";
+import { useLookup } from "@/lib/use-lookup";
+import { DayPicker, useDay } from "../day-picker";
 import { Facts, Status } from "../ui";
-
-const DAY = 86400_000;
-const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
-const move = (day: string, by: number) => new Date(Date.parse(day) + by * DAY).toISOString().slice(0, 10);
-const valid = (day: string) => /^(19[5-9]\d|20\d\d)-\d\d-\d\d$/.test(day) && !Number.isNaN(Date.parse(day));
 
 /** The library is large, so it is fetched only on this page. Everything is worked out in the browser. */
 async function load(q: string) {
@@ -27,21 +23,14 @@ const turns = (list: { name: string; endTime: Date }[], day: string) => list.map
 }).join(", ");
 
 export function PanchangTool() {
-  const [din, setDin] = useParam("din");
+  const [day, setDay] = useDay();
   const { place, ready } = usePlace();
-  const day = valid(din) ? din : today();
   const at = place ?? { name: "New Delhi", lat: 28.6139, lon: 77.209 };
   const { data: p, error, loading, retry } = useLookup(load, ready ? `${day}|${at.lat.toFixed(2)}|${at.lon.toFixed(2)}` : "");
   const feasts = [...new Set(p?.festivals.map((f) => f.name + (f.regional?.length ? ` (${f.regional.join(", ")})` : "")))];
   return (
     <>
-      <div className="fields">
-        <label>Tareekh<input type="date" value={day} min="1950-01-01" max="2099-12-31" onChange={(e) => valid(e.target.value) && setDin(e.target.value)} /></label>
-        <p className="acts">
-          <button type="button" className="btn quiet" onClick={() => setDin(move(day, -1))}>Pichhla din</button>
-          <button type="button" className="btn quiet" onClick={() => setDin(move(day, 1))}>Agla din</button>
-        </p>
-      </div>
+      <DayPicker day={day} onChange={setDay} />
       <Status loading={!ready || loading} error={error} retry={retry} what="Panchang bana rahe hain" />
       {p && (
         <section className="result" aria-live="polite">

@@ -5,8 +5,8 @@ import { getService, groups } from "@/lib/services";
 import { Art } from "./art";
 import { Choices } from "./ui";
 
-// Wide tiles make the rows come out even at every width: 30 places in fives, 28 in fours, 27 in threes.
-const wide: Record<string, string> = { "train-status": "wide-l wide-xl", "mandi-bhav": "wide-xl", "photo-resize": "wide-xl" };
+// Wide tiles make the rows come out even at every width: 30 places in fives, 32 in fours, 30 in threes.
+const wide: Record<string, string> = { "train-status": "wide", "mandi-bhav": "wide-l", "photo-resize": "wide-l" };
 
 /** All services at once, with buttons that narrow them to one kind of work. */
 export function Board() {

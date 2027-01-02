@@ -43,7 +43,7 @@ export const useAsked = () => useSyncExternalStore(watch, () => get(ASKED) === "
 export const stopAsking = () => { put(ASKED, "no"); tell(); };
 
 /** Which part of the address holds a place. A newly chosen place replaces it. */
-const params: Record<string, string> = { "/weather": "q", "/restaurants": "q", "/ev-charging": "q", "/nearby": "q", "/mandi-bhav": "state", "/holidays": "state" };
+const params: Record<string, string> = { "/weather": "q", "/restaurants": "q", "/ev-charging": "q", "/nearby": "q", "/sunrise": "q", "/mandi-bhav": "state", "/holidays": "state" };
 function choose(p: Place) {
   save(p);
   const url = new URL(window.location.href);

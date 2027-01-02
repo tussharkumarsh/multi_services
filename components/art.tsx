@@ -255,6 +255,28 @@ const art: Record<string, ReactNode> = {
       <circle cx="186" cy="92" r="20" fill={b} />
     </>
   ),
+  sunrise: (
+    <>
+      <path className="a-beat" d="M120 14v16M62 36l11 12M178 36l-11 12M36 88h16M188 88h16" stroke={b} strokeWidth="8" strokeLinecap="round" />
+      <path d="M72 104a48 48 0 0 1 96 0z" fill={b} />
+      <path d="M14 104h212v12H14z" fill={c} />
+      <path className="a-drift" d="M52 128h60M134 128h44M84 144h72" stroke={a} strokeWidth="7" strokeLinecap="round" />
+      <path className="a-drift" d="M22 76a13 13 0 0 1 24-7 11 11 0 0 1 16 10v3H22z" fill={w} />
+      <path d="M190 62q8-9 15 0 7-9 15 0" fill="none" stroke={c} strokeWidth="5" strokeLinecap="round" />
+    </>
+  ),
+  "on-this-day": (
+    <>
+      <path d="M26 44q46-20 94 6 48-26 94-6v92q-46-18-94 8-48-26-94-8z" fill={w} />
+      <path d="M120 50v94" stroke={c} strokeWidth="6" strokeLinecap="round" />
+      <path d="M46 66q28-8 54 4M46 86q28-8 54 4M46 106q28-8 54 4" fill="none" stroke={a} strokeWidth="7" strokeLinecap="round" />
+      <circle cx="172" cy="84" r="36" fill={c} />
+      <circle cx="172" cy="84" r="26" fill={w} />
+      <path className="a-blink" d="M172 68v17l-11 8" fill="none" stroke={c} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      <path className="a-hop" d="M140 22l-14 12 16 9" fill="none" stroke={b} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M130 34q34-18 64 4" fill="none" stroke={b} strokeWidth="8" strokeLinecap="round" />
+    </>
+  ),
   "mutual-fund": (
     <>
       <path d="M24 108h30v42H24zM70 86h30v64H70zM116 62h30v88h-30z" fill={w} />
